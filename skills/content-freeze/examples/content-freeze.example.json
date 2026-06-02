@@ -1,0 +1,70 @@
+{
+  "meta": {
+    "skill": "content-freeze",
+    "generatedAt": "2026-06-12T09:00:00Z",
+    "application": "ENTERPRISE_APP",
+    "sources": ["jira", "bitbucket", "confluence"]
+  },
+  "release": {
+    "name": "R2026.06",
+    "targetDate": "2026-06-18"
+  },
+  "freezeDate": "2026-06-15",
+  "rag": {
+    "overall": "red",
+    "counts": {
+      "red": 2,
+      "amber": 1,
+      "green": 1
+    }
+  },
+  "rows": [
+    {
+      "key": "APP-123",
+      "summary": "Checkout service payment retry logic",
+      "assignee": "Alice",
+      "status": "In Review",
+      "priority": "Critical",
+      "prStatus": "Open",
+      "testStatus": "In Progress",
+      "signOffStatus": "Pending",
+      "risk": "red",
+      "requiredAction": "Escalate to Release Manager Charlie: PR is open and SIT incomplete on a Critical item close to freeze. Merge PR and pass SIT before 2026-06-15, or formally accept the risk."
+    },
+    {
+      "key": "APP-456",
+      "summary": "Order history pagination fix",
+      "assignee": "Bob",
+      "status": "Blocked",
+      "priority": "High",
+      "prStatus": "None",
+      "testStatus": "Failed",
+      "signOffStatus": "Rejected",
+      "risk": "red",
+      "requiredAction": "Escalate to Release Manager Charlie: release-critical ticket is Blocked, SIT failed, and sign-off rejected. Resolve the blocker and re-run SIT before 2026-06-15, or formally accept and descope."
+    },
+    {
+      "key": "APP-789",
+      "summary": "Notification template localization",
+      "status": "In Progress",
+      "priority": "Medium",
+      "prStatus": "In Review",
+      "testStatus": "Not Started",
+      "signOffStatus": "Pending",
+      "risk": "amber",
+      "requiredAction": "Assign an owner and confirm an ETA before freeze: ticket has no assignee, PR is in review, and SIT has not started. Complete review and start SIT by 2026-06-14."
+    },
+    {
+      "key": "APP-1011",
+      "summary": "Audit log export endpoint",
+      "assignee": "Charlie",
+      "status": "Done",
+      "priority": "Medium",
+      "prStatus": "Merged",
+      "testStatus": "Passed",
+      "signOffStatus": "Approved",
+      "risk": "green",
+      "requiredAction": "No action; keep monitoring until release."
+    }
+  ]
+}

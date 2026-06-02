@@ -1,0 +1,68 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://delivery-governance-harness/schemas/outlook-email.schema.json",
+  "title": "Outlook-Compatible Email Model",
+  "description": "Shared intermediate model for any Outlook-compatible email rendered by a Skill (release-readiness, content-freeze, sprint-planning, release notes). Keeps email generation consistent and table-based for Outlook rendering.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["meta", "subject", "summary", "sections"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["skill", "generatedAt", "application"],
+      "properties": {
+        "skill": { "type": "string", "examples": ["release-readiness", "content-freeze", "sprint-planning", "release-note-generator"] },
+        "generatedAt": { "type": "string", "format": "date-time" },
+        "application": { "type": "string", "examples": ["ENTERPRISE_APP"] }
+      }
+    },
+    "subject": { "type": "string", "examples": ["[ENTERPRISE_APP] Release Readiness — R2026.06"] },
+    "audience": { "type": "string", "examples": ["Delivery stakeholders", "Executive sponsors"] },
+    "ragBadge": { "type": "string", "enum": ["red", "amber", "green"] },
+    "summary": {
+      "type": "string",
+      "description": "One- or two-sentence executive summary shown at the top of the email."
+    },
+    "sections": {
+      "type": "array",
+      "description": "Ordered content blocks. Each section is rendered as a heading plus body or table.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["heading", "type"],
+        "properties": {
+          "heading": { "type": "string" },
+          "type": { "type": "string", "enum": ["text", "list", "table"] },
+          "body": { "type": "string" },
+          "items": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "table": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["columns", "rows"],
+            "properties": {
+              "columns": { "type": "array", "items": { "type": "string" } },
+              "rows": {
+                "type": "array",
+                "items": { "type": "array", "items": { "type": "string" } }
+              }
+            }
+          }
+        }
+      }
+    },
+    "callToAction": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "text": { "type": "string" },
+        "owner": { "type": "string", "examples": ["Charlie"] },
+        "dueDate": { "type": "string", "format": "date" }
+      }
+    },
+    "footer": { "type": "string", "description": "Disclaimer / generated-by note." }
+  }
+}

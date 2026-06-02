@@ -1,0 +1,132 @@
+{
+  "meta": {
+    "skill": "daily-scrum",
+    "generatedAt": "2026-06-02T09:00:00Z",
+    "application": "ENTERPRISE_APP",
+    "sources": ["jira", "confluence", "bitbucket"]
+  },
+  "sprint": {
+    "name": "Sprint 42",
+    "startDate": "2026-05-25",
+    "endDate": "2026-06-05",
+    "goal": "Stabilize checkout and harden the payment gateway ahead of R2026.06."
+  },
+  "release": {
+    "name": "R2026.06",
+    "targetDate": "2026-06-18"
+  },
+  "rag": {
+    "overall": "red",
+    "counts": {
+      "red": 1,
+      "amber": 2,
+      "green": 1
+    }
+  },
+  "items": [
+    {
+      "key": "APP-123",
+      "summary": "Checkout refactor",
+      "assignee": "Alice",
+      "status": "Done",
+      "priority": "High",
+      "risk": "green",
+      "lastUpdated": "2026-06-02",
+      "releaseImpacting": true,
+      "blocker": false
+    },
+    {
+      "key": "APP-456",
+      "summary": "Payment gateway hardening",
+      "assignee": "Bob",
+      "status": "Blocked",
+      "priority": "Critical",
+      "risk": "red",
+      "lastUpdated": "2026-06-01",
+      "releaseImpacting": true,
+      "blocker": true
+    },
+    {
+      "key": "APP-789",
+      "summary": "Search indexing performance",
+      "assignee": "Alice",
+      "status": "In Progress",
+      "priority": "Medium",
+      "risk": "amber",
+      "lastUpdated": "2026-05-28",
+      "releaseImpacting": false,
+      "blocker": false
+    },
+    {
+      "key": "APP-1011",
+      "summary": "Rollback automation",
+      "status": "To Do",
+      "priority": "High",
+      "risk": "amber",
+      "lastUpdated": "2026-06-02",
+      "releaseImpacting": true,
+      "blocker": false
+    }
+  ],
+  "blockers": [
+    {
+      "key": "APP-456",
+      "summary": "Payment gateway hardening blocked: awaiting vendor sandbox credentials",
+      "assignee": "Bob",
+      "status": "Blocked",
+      "priority": "Critical",
+      "risk": "red",
+      "lastUpdated": "2026-06-01",
+      "releaseImpacting": true,
+      "blocker": true
+    }
+  ],
+  "staleTickets": [
+    {
+      "key": "APP-789",
+      "summary": "Search indexing performance — no update in 3 working days",
+      "assignee": "Alice",
+      "status": "In Progress",
+      "priority": "Medium",
+      "risk": "amber",
+      "lastUpdated": "2026-05-28",
+      "releaseImpacting": false,
+      "blocker": false
+    }
+  ],
+  "releaseImpacting": [
+    {
+      "key": "APP-123",
+      "summary": "Checkout refactor",
+      "assignee": "Alice",
+      "status": "Done",
+      "priority": "High",
+      "risk": "green",
+      "lastUpdated": "2026-06-02",
+      "releaseImpacting": true,
+      "blocker": false
+    },
+    {
+      "key": "APP-456",
+      "summary": "Payment gateway hardening",
+      "assignee": "Bob",
+      "status": "Blocked",
+      "priority": "Critical",
+      "risk": "red",
+      "lastUpdated": "2026-06-01",
+      "releaseImpacting": true,
+      "blocker": true
+    },
+    {
+      "key": "APP-1011",
+      "summary": "Rollback automation",
+      "status": "To Do",
+      "priority": "High",
+      "risk": "amber",
+      "lastUpdated": "2026-06-02",
+      "releaseImpacting": true,
+      "blocker": false
+    }
+  ],
+  "notes": "Stand-up 2026-06-02: confirm vendor sandbox ETA for APP-456; assign an owner to APP-1011."
+}

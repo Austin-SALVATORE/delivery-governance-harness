@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "skill": "release-note-generator",
+    "generatedAt": "2026-06-17T09:00:00Z",
+    "application": "ENTERPRISE_APP",
+    "sources": ["jira", "bitbucket", "confluence"]
+  },
+  "release": {
+    "name": "R2026.06",
+    "targetDate": "2026-06-18",
+    "releaseManager": "Charlie",
+    "sprint": "Sprint 42",
+    "deploymentWindow": {
+      "confirmed": true,
+      "start": "2026-06-18T22:00:00Z",
+      "end": "2026-06-18T23:30:00Z"
+    }
+  },
+  "rag": {
+    "overall": "amber",
+    "counts": { "red": 0, "amber": 1, "green": 3 }
+  },
+  "overview": "ENTERPRISE_APP R2026.06 ships one new feature, one bug fix, and one technical change, all merged for the 2026-06-18 window. APP-1011 is deferred and carried as a known issue, holding overall status at AMBER. RAG roll-up: red 0, amber 1, green 3.",
+  "newFeatures": [
+    { "key": "APP-123", "summary": "Saved-search shortcuts on the checkout dashboard", "issueType": "New Feature", "status": "Done", "assignee": "Alice", "prMerged": true }
+  ],
+  "bugFixes": [
+    { "key": "APP-456", "summary": "Payment gateway timeout on retry no longer double-charges", "issueType": "Bug", "status": "Done", "assignee": "Bob", "prMerged": true }
+  ],
+  "technicalChanges": [
+    { "key": "APP-789", "summary": "Search indexing moved to an incremental batch pipeline", "issueType": "Technical", "status": "Done", "assignee": "Bob", "prMerged": true }
+  ],
+  "knownIssues": [
+    { "key": "APP-1011", "summary": "Rollback automation scripts not yet rehearsed", "issueType": "Task", "status": "In Review", "assignee": "Charlie", "prMerged": false }
+  ],
+  "deploymentNotes": [
+    "Window: 2026-06-18 22:00-23:30 UTC (confirmed on the change calendar).",
+    "Strategy: blue/green cutover; smoke suite gates the traffic switch.",
+    "Pre-checks: feature flags verified for APP-123; DB migration for APP-789 validated in staging; payment-retry fix (APP-456) confirmed against the sandbox gateway.",
+    "Owner on call: Charlie."
+  ],
+  "rollbackNotes": [
+    "Trigger: smoke failure or error rate > 2% within 15 minutes of cutover.",
+    "Procedure: revert traffic to the blue stack; APP-789 indexing change is backward-compatible; payment-retry fix is config-flagged and can be disabled without redeploy.",
+    "Owner on call: Charlie. Estimated rollback time: < 10 minutes.",
+    "Automated rollback scripts (APP-1011) are not yet rehearsed; rollback for R2026.06 is the manual blue/green revert."
+  ],
+  "openRisks": [
+    { "key": "APP-1011", "summary": "Rollback automation not rehearsed; manual procedure in use", "risk": "amber", "owner": "Charlie", "requiredAction": "Assign an owner and confirm an ETA; rehearse the staging dry-run in R2026.07." }
+  ]
+}

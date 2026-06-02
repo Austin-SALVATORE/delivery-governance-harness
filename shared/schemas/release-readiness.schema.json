@@ -1,0 +1,102 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://delivery-governance-harness/schemas/release-readiness.schema.json",
+  "title": "Release Readiness Intermediate Model",
+  "description": "Validated intermediate JSON produced by the release-readiness Skill before rendering the dashboard, email, and Confluence markdown.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["meta", "release", "decision", "rag", "criteria"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["skill", "generatedAt", "application"],
+      "properties": {
+        "skill": { "const": "release-readiness" },
+        "generatedAt": { "type": "string", "format": "date-time" },
+        "application": { "type": "string", "examples": ["ENTERPRISE_APP"] },
+        "sources": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["jira", "confluence", "bitbucket"] }
+        }
+      }
+    },
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "targetDate"],
+      "properties": {
+        "name": { "type": "string", "examples": ["R2026.06"] },
+        "targetDate": { "type": "string", "format": "date" },
+        "releaseManager": { "type": "string", "examples": ["Charlie"] },
+        "deploymentWindow": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "confirmed": { "type": "boolean" },
+            "start": { "type": "string", "format": "date-time" },
+            "end": { "type": "string", "format": "date-time" }
+          }
+        }
+      }
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["recommendation", "rationale"],
+      "properties": {
+        "recommendation": { "type": "string", "enum": ["go", "conditional-go", "no-go"] },
+        "rationale": { "type": "string" }
+      }
+    },
+    "rag": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["overall", "counts"],
+      "properties": {
+        "overall": { "type": "string", "enum": ["red", "amber", "green"] },
+        "counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["red", "amber", "green"],
+          "properties": {
+            "red": { "type": "integer", "minimum": 0 },
+            "amber": { "type": "integer", "minimum": 0 },
+            "green": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "criteria": {
+      "type": "array",
+      "description": "Each governance criterion assessed for the release.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "status", "evidence"],
+        "properties": {
+          "name": { "type": "string", "examples": ["Scope complete", "SIT passed", "UAT signed off", "Rollback plan", "Deployment window"] },
+          "status": { "type": "string", "enum": ["red", "amber", "green"] },
+          "evidence": { "type": "string", "description": "Where the evidence came from (e.g. Confluence page, Jira filter, Bitbucket PR)." },
+          "owner": { "type": "string", "examples": ["Alice", "Bob", "Charlie"] },
+          "requiredAction": { "type": "string" }
+        }
+      }
+    },
+    "openRisks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["key", "summary", "risk"],
+        "properties": {
+          "key": { "type": "string", "examples": ["APP-456"] },
+          "summary": { "type": "string" },
+          "risk": { "type": "string", "enum": ["red", "amber", "green"] },
+          "owner": { "type": "string" },
+          "mitigation": { "type": "string" }
+        }
+      }
+    }
+  }
+}

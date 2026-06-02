@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<!--
+  =============================================================================
+  Delivery Governance Harness — Content Freeze Email
+  OUTLOOK-COMPATIBLE TEMPLATE (illustrative fake data)
+  =============================================================================
+  Maps to: shared/schemas/outlook-email.schema.json + content-freeze.schema.json
+  meta.skill = "content-freeze"
+
+  OUTLOOK-SAFE TECHNIQUES USED:
+   - TABLE layout only; fixed 640px container (Outlook ignores max-width).
+   - All layout CSS is INLINE; <style> is enhancement only.
+   - role="presentation" + border/cellpadding/cellspacing="0" on layout tables.
+   - bgcolor attribute on RED/AMBER/GREEN cells (more reliable than CSS-only).
+   - The freeze table has many columns; we keep font-size small (11px) and use
+     compact padding so 9 columns fit inside 640px in Outlook desktop.
+   - RED rows are highlighted with a soft red row background (bgcolor="#fbe9e7")
+     so they stand out even when colored status cells are stripped.
+   - No images: RAG indicators are colored cells.
+   =============================================================================
+-->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>[ENTERPRISE_APP] Content Freeze — R2026.06</title>
+  <!--[if mso]>
+  <noscript>
+    <xml>
+      <o:OfficeDocumentSettings>
+        <o:PixelsPerInch>96</o:PixelsPerInch>
+        <o:AllowPNG/>
+      </o:OfficeDocumentSettings>
+    </xml>
+  </noscript>
+  <![endif]-->
+  <style type="text/css">
+    body { margin:0; padding:0; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%; }
+    table { border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt; }
+    img { border:0; line-height:100%; outline:none; text-decoration:none; }
+  </style>
+</head>
+<body bgcolor="#eef1f4" style="margin:0; padding:0; background-color:#eef1f4;">
+
+  <!-- Outer wrapper centers the fixed-width container -->
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#eef1f4" style="background-color:#eef1f4;">
+    <tr>
+      <td align="center" style="padding:20px 10px;">
+
+        <table role="presentation" width="640" cellpadding="0" cellspacing="0" border="0" align="center" style="width:640px; max-width:640px; background-color:#ffffff;" bgcolor="#ffffff">
+
+          <!-- ============ HEADER: app + release + overall RAG badge ============ -->
+          <tr>
+            <td bgcolor="#1f2d3d" style="background-color:#1f2d3d; padding:20px 24px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td align="left" style="font-family:Arial,Helvetica,sans-serif; font-size:12px; line-height:16px; color:#9fb3c8; letter-spacing:1px; text-transform:uppercase;">
+                    ENTERPRISE_APP &nbsp;&bull;&nbsp; Delivery Governance Harness
+                  </td>
+                  <!-- Overall RAG = RED (#c0392b) — one or more RED freeze rows -->
+                  <td align="right">
+                    <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="right">
+                      <tr>
+                        <td bgcolor="#c0392b" style="background-color:#c0392b; padding:5px 12px; font-family:Arial,Helvetica,sans-serif; font-size:12px; font-weight:bold; line-height:14px; color:#ffffff; border-radius:3px;">
+                          RAG: RED
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+                <tr>
+                  <td colspan="2" style="font-family:Arial,Helvetica,sans-serif; font-size:22px; line-height:28px; color:#ffffff; font-weight:bold; padding-top:10px;">
+                    Content Freeze &mdash; R2026.06
+                  </td>
+                </tr>
+                <tr>
+                  <td colspan="2" style="font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:18px; color:#9fb3c8; padding-top:4px;">
+                    Freeze date 2026-06-15 &nbsp;&bull;&nbsp; Target release 2026-06-18
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ============ SUMMARY + freeze date + RAG counts ============ -->
+          <tr>
+            <td style="padding:22px 24px 6px 24px; font-family:Arial,Helvetica,sans-serif; font-size:15px; line-height:22px; color:#1f2d3d;">
+              <strong>Summary:</strong> Content freeze for ENTERPRISE_APP R2026.06 takes effect <strong>2026-06-15</strong>. Of 4 in-scope tickets, 2 are clean and merged, 1 is at risk, and 1 is blocked &mdash; overall status is <strong style="color:#c0392b;">RED</strong> pending resolution of APP-456.
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:4px 24px 8px 24px;">
+              <!-- RAG counts strip — colored cells -->
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td bgcolor="#c0392b" style="background-color:#c0392b; padding:4px 10px; font-family:Arial,Helvetica,sans-serif; font-size:12px; font-weight:bold; color:#ffffff;">RED&nbsp;1</td>
+                  <td style="width:6px; font-size:6px; line-height:6px;">&nbsp;</td>
+                  <td bgcolor="#f39c12" style="background-color:#f39c12; padding:4px 10px; font-family:Arial,Helvetica,sans-serif; font-size:12px; font-weight:bold; color:#ffffff;">AMBER&nbsp;1</td>
+                  <td style="width:6px; font-size:6px; line-height:6px;">&nbsp;</td>
+                  <td bgcolor="#27ae60" style="background-color:#27ae60; padding:4px 10px; font-family:Arial,Helvetica,sans-serif; font-size:12px; font-weight:bold; color:#ffffff;">GREEN&nbsp;2</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ============ COMPACT FREEZE TABLE (9 columns) ============ -->
+          <tr>
+            <td style="padding:14px 24px 4px 24px; font-family:Arial,Helvetica,sans-serif; font-size:16px; line-height:20px; color:#1f2d3d; font-weight:bold;">
+              Freeze checklist
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:8px 24px 4px 24px;">
+              <!-- 9-column compact table. Small font + tight padding to fit 640px in Outlook. -->
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #d6dce1;">
+                <tr bgcolor="#f4f6f8" style="background-color:#f4f6f8;">
+                  <td style="padding:6px 6px; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:13px; color:#52606d; font-weight:bold; border-bottom:1px solid #d6dce1;">Jira</td>
+                  <td style="padding:6px 6px; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:13px; color:#52606d; font-weight:bold; border-bottom:1px solid #d6dce1; border-left:1px solid #d6dce1;">Summary</td>
+                  <td style="padding:6px 6px; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:13px; color:#52606d; font-weight:bold; border-bottom:1px solid #d6dce1; border-left:1px solid #d6dce1;">Assignee</td>
+                  <td style="padding:6px 6px; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:13px; color:#52606d; font-weight:bold; border-bottom:1px solid #d6dce1; border-left:1px solid #d6dce1;">Status</td>
+                  <td style="padding:6px 6px; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:13px; color:#52606d; font-weight:bold; border-bottom:1px solid #d6dce1; border-left:1px solid #d6dce1;">PR</td>
+                  <td style="padding:6px 6px; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:13px; color:#52606d; font-weight:bold; border-bottom:1px solid #d6dce1; border-left:1px solid #d6dce1;">Test</td>
+                  <td style="padding:6px 6px; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:13px; color:#52606d; font-weight:bold; border-bottom:1px solid #d6dce1; border-left:1px solid #d6dce1;">Sign-Off</td>
+                  <td align="center" style="padding:6px 6px; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:13px; color:#52606d; font-weight:bold; border-bottom:1px solid #d6dce1; border-left:1px solid #d6dce1;">Risk</td>
+                  <td style="padding:6px 6px; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:13px; color:#52606d; font-weight:bold; border-bottom:1px solid #d6dce1; border-left:1px solid #d6dce1;">Action</td>
+                </tr>
+
+                <!-- GREEN row -->
+                <tr>
+                  <td style="padding:6px 6px; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:13px; color:#1f2d3d; border-bottom:1px solid #e7ebee;"><strong>APP-123</strong></td>
+                  <td style="padding:6px 6px; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:13px; color:#1f2d3d; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">Checkout refactor</td>
+                  <td style="padding:6px 6px; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:13px; color:#1f2d3d; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">Alice</td>
+                  <td style="padding:6px 6px; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:13px; color:#1f2d3d; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">Done</td>
+                  <td style="padding:6px 6px; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:13px; color:#1f2d3d; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">Merged</td>
+                  <td style="padding:6px 6px; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:13px; color:#1f2d3d; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">Passed</td>
+                  <td style="padding:6px 6px; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:13px; color:#1f2d3d; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">Approved</td>
+                  <td align="center" bgcolor="#27ae60" style="background-color:#27ae60; padding:6px 6px; font-family:Arial,Helvetica,sans-serif; font-size:9px; line-height:12px; color:#ffffff; font-weight:bold; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">GREEN</td>
+                  <td style="padding:6px 6px; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:13px; color:#52606d; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">None</td>
+                </tr>
+
+                <!-- GREEN row -->
+                <tr>
+                  <td style="padding:6px 6px; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:13px; color:#1f2d3d; border-bottom:1px solid #e7ebee;"><strong>APP-789</strong></td>
+                  <td style="padding:6px 6px; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:13px; color:#1f2d3d; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">Search indexing</td>
+                  <td style="padding:6px 6px; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:13px; color:#1f2d3d; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">Bob</td>
+                  <td style="padding:6px 6px; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:13px; color:#1f2d3d; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">Done</td>
+                  <td style="padding:6px 6px; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:13px; color:#1f2d3d; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">Merged</td>
+                  <td style="padding:6px 6px; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:13px; color:#1f2d3d; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">Passed</td>
+                  <td style="padding:6px 6px; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:13px; color:#1f2d3d; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">Approved</td>
+                  <td align="center" bgcolor="#27ae60" style="background-color:#27ae60; padding:6px 6px; font-family:Arial,Helvetica,sans-serif; font-size:9px; line-height:12px; color:#ffffff; font-weight:bold; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">GREEN</td>
+                  <td style="padding:6px 6px; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:13px; color:#52606d; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">None</td>
+                </tr>
+
+                <!-- AMBER row -->
+                <tr>
+                  <td style="padding:6px 6px; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:13px; color:#1f2d3d; border-bottom:1px solid #e7ebee;"><strong>APP-1011</strong></td>
+                  <td style="padding:6px 6px; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:13px; color:#1f2d3d; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">Rollback scripts</td>
+                  <td style="padding:6px 6px; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:13px; color:#1f2d3d; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">Charlie</td>
+                  <td style="padding:6px 6px; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:13px; color:#1f2d3d; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">In Review</td>
+                  <td style="padding:6px 6px; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:13px; color:#1f2d3d; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">In Review</td>
+                  <td style="padding:6px 6px; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:13px; color:#1f2d3d; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">In Progress</td>
+                  <td style="padding:6px 6px; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:13px; color:#1f2d3d; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">Pending</td>
+                  <td align="center" bgcolor="#f39c12" style="background-color:#f39c12; padding:6px 6px; font-family:Arial,Helvetica,sans-serif; font-size:9px; line-height:12px; color:#ffffff; font-weight:bold; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">AMBER</td>
+                  <td style="padding:6px 6px; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:13px; color:#52606d; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">Merge &amp; rehearse by 2026-06-16</td>
+                </tr>
+
+                <!-- RED row — highlighted with soft red row background (bgcolor) -->
+                <tr bgcolor="#fbe9e7" style="background-color:#fbe9e7;">
+                  <td style="padding:6px 6px; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:13px; color:#1f2d3d; border-bottom:1px solid #f3c9c2;"><strong>APP-456</strong></td>
+                  <td style="padding:6px 6px; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:13px; color:#1f2d3d; border-bottom:1px solid #f3c9c2; border-left:1px solid #f3c9c2;">Payment gateway</td>
+                  <td style="padding:6px 6px; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:13px; color:#1f2d3d; border-bottom:1px solid #f3c9c2; border-left:1px solid #f3c9c2;">Charlie</td>
+                  <td style="padding:6px 6px; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:13px; color:#c0392b; font-weight:bold; border-bottom:1px solid #f3c9c2; border-left:1px solid #f3c9c2;">Blocked</td>
+                  <td style="padding:6px 6px; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:13px; color:#1f2d3d; border-bottom:1px solid #f3c9c2; border-left:1px solid #f3c9c2;">Open</td>
+                  <td style="padding:6px 6px; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:13px; color:#1f2d3d; border-bottom:1px solid #f3c9c2; border-left:1px solid #f3c9c2;">Failed</td>
+                  <td style="padding:6px 6px; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:13px; color:#1f2d3d; border-bottom:1px solid #f3c9c2; border-left:1px solid #f3c9c2;">Pending</td>
+                  <td align="center" bgcolor="#c0392b" style="background-color:#c0392b; padding:6px 6px; font-family:Arial,Helvetica,sans-serif; font-size:9px; line-height:12px; color:#ffffff; font-weight:bold; border-bottom:1px solid #f3c9c2; border-left:1px solid #f3c9c2;">RED</td>
+                  <td style="padding:6px 6px; font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:13px; color:#c0392b; border-bottom:1px solid #f3c9c2; border-left:1px solid #f3c9c2;">Unblock UAT &amp; re-test before freeze</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ============ CALL TO ACTION ============ -->
+          <tr>
+            <td style="padding:22px 24px 8px 24px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#1f2d3d" style="background-color:#1f2d3d;">
+                <tr>
+                  <td style="padding:16px 18px; font-family:Arial,Helvetica,sans-serif; font-size:14px; line-height:20px; color:#ffffff;">
+                    <strong style="font-size:13px; text-transform:uppercase; letter-spacing:1px; color:#9fb3c8;">Action required</strong><br />
+                    Unblock APP-456, complete sign-offs on all rows, and confirm freeze readiness before the 2026-06-15 cutoff.<br />
+                    <span style="color:#9fb3c8;">Owner:</span> <strong>Charlie</strong> &nbsp;&nbsp;&bull;&nbsp;&nbsp; <span style="color:#9fb3c8;">Due:</span> <strong>2026-06-15</strong>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ============ FOOTER ============ -->
+          <tr>
+            <td bgcolor="#f4f6f8" style="background-color:#f4f6f8; padding:16px 24px; border-top:1px solid #d6dce1; font-family:Arial,Helvetica,sans-serif; font-size:11px; line-height:16px; color:#7b8794;">
+              Generated by Delivery Governance Harness &mdash; illustrative fake data. Skill: content-freeze &nbsp;&bull;&nbsp; Application: ENTERPRISE_APP &nbsp;&bull;&nbsp; Generated 2026-06-12T09:00:00Z. Not for production decision-making.
+            </td>
+          </tr>
+
+        </table>
+
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>

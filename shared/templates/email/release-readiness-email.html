@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<!--
+  =============================================================================
+  Delivery Governance Harness — Release Readiness Email
+  OUTLOOK-COMPATIBLE TEMPLATE (illustrative fake data)
+  =============================================================================
+  Maps to: shared/schemas/outlook-email.schema.json + release-readiness.schema.json
+  meta.skill = "release-readiness"
+
+  OUTLOOK-SAFE TECHNIQUES USED (Word rendering engine in Outlook desktop):
+   - TABLE-based layout only. No <div> flexbox/grid (Word ignores them).
+   - 100% INLINE CSS for every layout-critical property. The <style> block is a
+     progressive enhancement only and Outlook desktop largely ignores it.
+   - Fixed pixel widths on the container table (640px) since Outlook ignores
+     max-width. Centered with align="center" + an outer 100% wrapper table.
+   - role="presentation" + cellpadding/cellspacing="0" + border="0" on layout
+     tables to stop Outlook adding phantom spacing.
+   - bgcolor attribute (not just CSS background) for colored cells/badges —
+     Outlook honors the HTML attribute more reliably.
+   - Web-safe font stack (Arial/Helvetica/sans-serif), no @font-face.
+   - No external assets/images: RAG badges are colored table cells, not images.
+   - Explicit line-height + font-size on every text cell (Word resets defaults).
+   - mso-table-lspace/rspace:0 zeroes Outlook's default table gutters.
+   =============================================================================
+-->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>[ENTERPRISE_APP] Release Readiness — R2026.06</title>
+  <!--[if mso]>
+  <noscript>
+    <xml>
+      <o:OfficeDocumentSettings>
+        <o:PixelsPerInch>96</o:PixelsPerInch>
+        <o:AllowPNG/>
+      </o:OfficeDocumentSettings>
+    </xml>
+  </noscript>
+  <![endif]-->
+  <!-- Progressive-enhancement only. Outlook desktop ignores most of this. -->
+  <style type="text/css">
+    body { margin:0; padding:0; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%; }
+    table { border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt; }
+    img { border:0; line-height:100%; outline:none; text-decoration:none; }
+  </style>
+</head>
+<!-- Body bgcolor attribute + inline style: Outlook honors the attribute. -->
+<body bgcolor="#eef1f4" style="margin:0; padding:0; background-color:#eef1f4;">
+
+  <!-- Outer 100%-wide wrapper table centers the fixed-width container in Outlook -->
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#eef1f4" style="background-color:#eef1f4;">
+    <tr>
+      <td align="center" style="padding:20px 10px;">
+
+        <!-- Fixed 640px container. Outlook ignores max-width, so width is explicit. -->
+        <table role="presentation" width="640" cellpadding="0" cellspacing="0" border="0" align="center" style="width:640px; max-width:640px; background-color:#ffffff;" bgcolor="#ffffff">
+
+          <!-- ============ HEADER: app + release + RAG badge ============ -->
+          <tr>
+            <td style="padding:0;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td bgcolor="#1f2d3d" style="background-color:#1f2d3d; padding:20px 24px;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                      <tr>
+                        <td align="left" style="font-family:Arial,Helvetica,sans-serif; font-size:12px; line-height:16px; color:#9fb3c8; letter-spacing:1px; text-transform:uppercase;">
+                          ENTERPRISE_APP &nbsp;&bull;&nbsp; Delivery Governance Harness
+                        </td>
+                        <!-- RAG badge as a colored cell (no image). AMBER = #f39c12 -->
+                        <td align="right" style="font-family:Arial,Helvetica,sans-serif;">
+                          <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="right">
+                            <tr>
+                              <td bgcolor="#f39c12" style="background-color:#f39c12; padding:5px 12px; font-family:Arial,Helvetica,sans-serif; font-size:12px; font-weight:bold; line-height:14px; color:#ffffff; border-radius:3px;">
+                                RAG: AMBER
+                              </td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td colspan="2" style="font-family:Arial,Helvetica,sans-serif; font-size:22px; line-height:28px; color:#ffffff; font-weight:bold; padding-top:10px;">
+                          Release Readiness &mdash; R2026.06
+                        </td>
+                      </tr>
+                      <tr>
+                        <td colspan="2" style="font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:18px; color:#9fb3c8; padding-top:4px;">
+                          Target date 2026-06-18 &nbsp;&bull;&nbsp; Release Manager: Charlie
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ============ EXECUTIVE SUMMARY LINE ============ -->
+          <tr>
+            <td style="padding:24px 24px 8px 24px; font-family:Arial,Helvetica,sans-serif; font-size:15px; line-height:22px; color:#1f2d3d;">
+              <strong>Executive summary:</strong> ENTERPRISE_APP R2026.06 is on track for the 2026-06-18 window with all critical scope merged, but UAT sign-off and the rollback rehearsal remain open, holding overall status at AMBER.
+            </td>
+          </tr>
+
+          <!-- ============ RECOMMENDATION (conditional-go) + rationale ============ -->
+          <tr>
+            <td style="padding:12px 24px 4px 24px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#fef5e7" style="background-color:#fef5e7; border-left:4px solid #f39c12;">
+                <tr>
+                  <td style="padding:14px 16px; font-family:Arial,Helvetica,sans-serif; font-size:14px; line-height:20px; color:#1f2d3d;">
+                    <span style="font-size:13px; font-weight:bold; color:#b9770e; text-transform:uppercase; letter-spacing:1px;">Recommendation: Conditional-Go</span><br />
+                    <span style="font-size:14px; color:#5b4a1f;">Proceed to deploy <strong>only after</strong> UAT sign-off (APP-456) is recorded and the rollback rehearsal (APP-1011) passes. If either remains open by 2026-06-16, escalate to No-Go.</span>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ============ GOVERNANCE CRITERIA TABLE ============ -->
+          <tr>
+            <td style="padding:20px 24px 4px 24px; font-family:Arial,Helvetica,sans-serif; font-size:16px; line-height:20px; color:#1f2d3d; font-weight:bold;">
+              Governance criteria
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:8px 24px 4px 24px;">
+              <!-- Data table: explicit borders per cell; bgcolor on RAG status cells -->
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #d6dce1;">
+                <tr bgcolor="#f4f6f8" style="background-color:#f4f6f8;">
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:12px; line-height:16px; color:#52606d; font-weight:bold; border-bottom:1px solid #d6dce1;">Criterion</td>
+                  <td align="center" style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:12px; line-height:16px; color:#52606d; font-weight:bold; border-bottom:1px solid #d6dce1; border-left:1px solid #d6dce1;">Status</td>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:12px; line-height:16px; color:#52606d; font-weight:bold; border-bottom:1px solid #d6dce1; border-left:1px solid #d6dce1;">Owner</td>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:12px; line-height:16px; color:#52606d; font-weight:bold; border-bottom:1px solid #d6dce1; border-left:1px solid #d6dce1;">Action</td>
+                </tr>
+                <!-- GREEN row -->
+                <tr>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:18px; color:#1f2d3d; border-bottom:1px solid #e7ebee;">Scope complete</td>
+                  <td align="center" bgcolor="#27ae60" style="background-color:#27ae60; padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:11px; line-height:14px; color:#ffffff; font-weight:bold; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">GREEN</td>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:18px; color:#1f2d3d; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">Alice</td>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:18px; color:#52606d; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">None &mdash; all APP-123 stories merged</td>
+                </tr>
+                <!-- GREEN row -->
+                <tr>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:18px; color:#1f2d3d; border-bottom:1px solid #e7ebee;">SIT passed</td>
+                  <td align="center" bgcolor="#27ae60" style="background-color:#27ae60; padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:11px; line-height:14px; color:#ffffff; font-weight:bold; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">GREEN</td>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:18px; color:#1f2d3d; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">Bob</td>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:18px; color:#52606d; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">None &mdash; SIT cycle closed 2026-06-09</td>
+                </tr>
+                <!-- AMBER row -->
+                <tr>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:18px; color:#1f2d3d; border-bottom:1px solid #e7ebee;">UAT signed off</td>
+                  <td align="center" bgcolor="#f39c12" style="background-color:#f39c12; padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:11px; line-height:14px; color:#ffffff; font-weight:bold; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">AMBER</td>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:18px; color:#1f2d3d; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">Charlie</td>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:18px; color:#52606d; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">Collect business sign-off on APP-456 by 2026-06-16</td>
+                </tr>
+                <!-- RED row -->
+                <tr>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:18px; color:#1f2d3d; border-bottom:1px solid #e7ebee;">Rollback plan rehearsed</td>
+                  <td align="center" bgcolor="#c0392b" style="background-color:#c0392b; padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:11px; line-height:14px; color:#ffffff; font-weight:bold; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">RED</td>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:18px; color:#1f2d3d; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">Charlie</td>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:18px; color:#52606d; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">Run rollback rehearsal APP-1011 in staging before 2026-06-16</td>
+                </tr>
+                <!-- GREEN row -->
+                <tr>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:18px; color:#1f2d3d;">Deployment window confirmed</td>
+                  <td align="center" bgcolor="#27ae60" style="background-color:#27ae60; padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:11px; line-height:14px; color:#ffffff; font-weight:bold; border-left:1px solid #e7ebee;">GREEN</td>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:18px; color:#1f2d3d; border-left:1px solid #e7ebee;">Charlie</td>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:18px; color:#52606d; border-left:1px solid #e7ebee;">None &mdash; window 2026-06-18 22:00&ndash;23:30 UTC confirmed</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ============ OPEN RISKS LIST ============ -->
+          <tr>
+            <td style="padding:20px 24px 4px 24px; font-family:Arial,Helvetica,sans-serif; font-size:16px; line-height:20px; color:#1f2d3d; font-weight:bold;">
+              Open risks
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:6px 24px 4px 24px;">
+              <!-- "List" rendered as a table for Outlook bullet reliability -->
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td valign="top" style="padding:4px 8px 4px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; line-height:20px; color:#c0392b;">&bull;</td>
+                  <td style="padding:4px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; line-height:20px; color:#1f2d3d;"><strong>APP-456</strong> &mdash; UAT sign-off pending from business owner (RED). Owner: Charlie. Mitigation: daily follow-up; escalate to sponsor 2026-06-15.</td>
+                </tr>
+                <tr>
+                  <td valign="top" style="padding:4px 8px 4px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; line-height:20px; color:#c0392b;">&bull;</td>
+                  <td style="padding:4px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; line-height:20px; color:#1f2d3d;"><strong>APP-1011</strong> &mdash; Rollback rehearsal not yet executed (RED). Owner: Charlie. Mitigation: schedule staging dry-run 2026-06-15.</td>
+                </tr>
+                <tr>
+                  <td valign="top" style="padding:4px 8px 4px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; line-height:20px; color:#f39c12;">&bull;</td>
+                  <td style="padding:4px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; line-height:20px; color:#1f2d3d;"><strong>APP-789</strong> &mdash; Third-party API rate limit unverified at peak load (AMBER). Owner: Bob. Mitigation: load test against sandbox 2026-06-14.</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ============ CALL TO ACTION (owner Charlie + due date) ============ -->
+          <tr>
+            <td style="padding:22px 24px 8px 24px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#1f2d3d" style="background-color:#1f2d3d;">
+                <tr>
+                  <td style="padding:16px 18px; font-family:Arial,Helvetica,sans-serif; font-size:14px; line-height:20px; color:#ffffff;">
+                    <strong style="font-size:13px; text-transform:uppercase; letter-spacing:1px; color:#9fb3c8;">Action required</strong><br />
+                    Confirm UAT sign-off and complete the rollback rehearsal, then return a Go / No-Go decision.<br />
+                    <span style="color:#9fb3c8;">Owner:</span> <strong>Charlie</strong> &nbsp;&nbsp;&bull;&nbsp;&nbsp; <span style="color:#9fb3c8;">Due:</span> <strong>2026-06-16</strong>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ============ FOOTER DISCLAIMER ============ -->
+          <tr>
+            <td bgcolor="#f4f6f8" style="background-color:#f4f6f8; padding:16px 24px; border-top:1px solid #d6dce1; font-family:Arial,Helvetica,sans-serif; font-size:11px; line-height:16px; color:#7b8794;">
+              Generated by Delivery Governance Harness &mdash; illustrative fake data. Skill: release-readiness &nbsp;&bull;&nbsp; Application: ENTERPRISE_APP &nbsp;&bull;&nbsp; Generated 2026-06-12T09:00:00Z. Not for production decision-making.
+            </td>
+          </tr>
+
+        </table>
+        <!-- /container -->
+
+      </td>
+    </tr>
+  </table>
+  <!-- /wrapper -->
+
+</body>
+</html>

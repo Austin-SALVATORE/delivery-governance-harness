@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Scrum Dashboard &middot; ENTERPRISE_APP &middot; Sprint 42</title>
+
+  <!--
+    Daily Scrum Dashboard (transient artifact)
+    ------------------------------------------------------------------
+    Renders the "daily-scrum" intermediate JSON model.
+    Field names mirror shared/schemas/daily-scrum.schema.json:
+      meta, sprint, release, rag{overall,counts}, items[], blockers[],
+      staleTickets[], releaseImpacting[], notes
+    Each item: key, summary, assignee, status, priority, risk,
+      lastUpdated, releaseImpacting, blocker
+
+    This page is SELF-CONTAINED: shared CSS via relative path, page JS inline.
+    It is a TRANSIENT working artifact - it is NOT persisted to Confluence.
+    Checkboxes, meeting notes and filters persist locally via localStorage.
+  -->
+  <link rel="stylesheet" href="../css/enterprise-dashboard.css" />
+</head>
+<body>
+  <!-- ===================== HEADER ===================== -->
+  <header class="app-header">
+    <div class="app-header__inner">
+      <div class="app-header__title-group">
+        <h1>Daily Scrum Dashboard</h1>
+        <p class="app-header__subtitle">Stand-up working view &middot; transient artifact</p>
+      </div>
+      <ul class="meta-chips" aria-label="Context">
+        <li class="meta-chip"><strong>App:</strong>&nbsp;ENTERPRISE_APP</li>
+        <li class="meta-chip"><strong>Sprint:</strong>&nbsp;Sprint 42</li>
+        <li class="meta-chip"><strong>Release:</strong>&nbsp;R2026.06</li>
+        <li class="meta-chip"><strong>Generated:</strong>&nbsp;2026-06-02 09:00</li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="app-main">
+
+    <!-- Transient-artifact warning: this view is never saved to Confluence -->
+    <div class="callout" role="note">
+      <span class="callout__icon" aria-hidden="true">&#9888;</span>
+      <div>
+        <strong>Transient artifact.</strong>
+        This stand-up view is generated fresh each day and is <em>not</em> persisted
+        to Confluence. Your check marks, notes and filters are stored only in this
+        browser (localStorage). Use <strong>Export summary</strong> to capture an outcome.
+      </div>
+    </div>
+
+    <!-- ===================== SUMMARY KPIs ===================== -->
+    <section class="section" aria-labelledby="summary-h">
+      <div class="section__head">
+        <h2 id="summary-h">Summary</h2>
+        <span class="status-pill rag-amber" title="Overall RAG status">
+          <span class="rag-dot" aria-hidden="true"></span> AMBER
+        </span>
+      </div>
+
+      <div class="grid grid--kpi">
+        <!-- Sprint summary -->
+        <div class="kpi">
+          <p class="kpi__label">Sprint</p>
+          <p class="kpi__value" style="font-size:20px;">Sprint 42</p>
+          <p class="kpi__sub">2026-05-20 &rarr; 2026-06-02 &middot; Goal: Checkout hardening</p>
+        </div>
+        <!-- Release summary -->
+        <div class="kpi">
+          <p class="kpi__label">Release</p>
+          <p class="kpi__value" style="font-size:20px;">R2026.06</p>
+          <p class="kpi__sub">Target 2026-06-15</p>
+        </div>
+        <!-- RAG counts -->
+        <div class="kpi kpi--green">
+          <p class="kpi__label">Green</p>
+          <p class="kpi__value">2</p>
+          <p class="kpi__sub">Healthy items</p>
+        </div>
+        <div class="kpi kpi--amber">
+          <p class="kpi__label">Amber</p>
+          <p class="kpi__value">2</p>
+          <p class="kpi__sub">At risk</p>
+        </div>
+        <div class="kpi kpi--red">
+          <p class="kpi__label">Red</p>
+          <p class="kpi__value">1</p>
+          <p class="kpi__sub">Blocking</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FILTER BAR ===================== -->
+    <section class="section" aria-labelledby="filter-h">
+      <h2 id="filter-h" class="sr-only">Filters</h2>
+      <div class="filter-bar" role="group" aria-label="Filter stand-up items">
+        <div class="field">
+          <label for="f-assignee">Assignee</label>
+          <select id="f-assignee">
+            <option value="">All assignees</option>
+            <option value="Alice">Alice</option>
+            <option value="Bob">Bob</option>
+            <option value="Charlie">Charlie</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-rag">RAG</label>
+          <select id="f-rag">
+            <option value="">All statuses</option>
+            <option value="red">Red</option>
+            <option value="amber">Amber</option>
+            <option value="green">Green</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-blockers">Scope</label>
+          <label class="checkbox-inline">
+            <input type="checkbox" id="f-blockers" /> Show only blockers
+          </label>
+        </div>
+        <div class="btn-group" style="margin-left:auto;">
+          <button type="button" class="btn btn--secondary" id="btn-clear">Reset filters</button>
+          <button type="button" class="btn btn--primary" id="btn-export">Export summary</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ITEMS GROUPED BY ASSIGNEE ===================== -->
+    <section class="section" aria-labelledby="items-h">
+      <div class="section__head">
+        <h2 id="items-h">Work items by assignee</h2>
+        <span class="muted" id="visible-count" aria-live="polite"></span>
+      </div>
+      <!-- JS renders grouped items here -->
+      <div id="items-root"></div>
+    </section>
+
+    <!-- ===================== BLOCKERS ===================== -->
+    <section class="section" aria-labelledby="blockers-h">
+      <h2 id="blockers-h">Blockers</h2>
+      <ul class="item-list" id="blockers-root"></ul>
+    </section>
+
+    <!-- ===================== STALE TICKETS ===================== -->
+    <section class="section" aria-labelledby="stale-h">
+      <h2 id="stale-h">Tickets without recent updates (stale &gt; 2 working days)</h2>
+      <ul class="item-list" id="stale-root"></ul>
+    </section>
+
+    <!-- ===================== RELEASE-IMPACTING ===================== -->
+    <section class="section" aria-labelledby="rel-h">
+      <h2 id="rel-h">Release-impacting items (R2026.06)</h2>
+      <ul class="item-list" id="release-root"></ul>
+    </section>
+
+    <!-- ===================== MEETING NOTES ===================== -->
+    <section class="section" aria-labelledby="notes-h">
+      <div class="section__head">
+        <h2 id="notes-h">Meeting notes</h2>
+        <span class="muted">Saved locally as you type</span>
+      </div>
+      <label for="notes" class="sr-only">Meeting notes</label>
+      <textarea id="notes" placeholder="Decisions, follow-ups, parking lot..."></textarea>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    Delivery Governance Harness &middot; daily-scrum Skill &middot; transient artifact
+    (not persisted to Confluence). Demo data only.
+  </footer>
+
+  <!-- Toast for copy feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ===================== PAGE SCRIPT (inline, vanilla JS) ===================== -->
+  <script>
+    /* ==================================================================
+       Daily Scrum dashboard logic
+       ------------------------------------------------------------------
+       1. DEMO_MODEL  - the daily-scrum intermediate JSON (fake data)
+       2. localStorage persistence (checkboxes, notes, filters)
+       3. Rendering (grouped items + the three lists)
+       4. Filtering
+       5. Export summary (markdown) -> copy to clipboard or download
+       ================================================================== */
+
+    'use strict';
+
+    /* ---- 1. DEMO MODEL (matches daily-scrum.schema.json) ---- */
+    const DEMO_MODEL = {
+      meta: {
+        skill: 'daily-scrum',
+        generatedAt: '2026-06-02T09:00:00Z',
+        application: 'ENTERPRISE_APP',
+        sources: ['jira', 'confluence', 'bitbucket']
+      },
+      sprint: { name: 'Sprint 42', startDate: '2026-05-20', endDate: '2026-06-02', goal: 'Checkout hardening' },
+      release: { name: 'R2026.06', targetDate: '2026-06-15' },
+      rag: { overall: 'amber', counts: { red: 1, amber: 2, green: 2 } },
+      items: [
+        { key: 'APP-123', summary: 'Payment gateway timeout on retry', assignee: 'Alice', status: 'Blocked', priority: 'Critical', risk: 'red', lastUpdated: '2026-06-02', releaseImpacting: true, blocker: true },
+        { key: 'APP-456', summary: 'Cart totals rounding mismatch', assignee: 'Bob', status: 'In Progress', priority: 'High', risk: 'amber', lastUpdated: '2026-06-01', releaseImpacting: true, blocker: false },
+        { key: 'APP-789', summary: 'Add audit log to checkout service', assignee: 'Charlie', status: 'In Review', priority: 'Medium', risk: 'green', lastUpdated: '2026-06-02', releaseImpacting: false, blocker: false },
+        { key: 'APP-1011', summary: 'Refresh accessibility of order summary', assignee: 'Alice', status: 'In Progress', priority: 'Medium', risk: 'amber', lastUpdated: '2026-05-28', releaseImpacting: false, blocker: false },
+        { key: 'APP-1042', summary: 'Update checkout copy for new T&Cs', assignee: 'Bob', status: 'Done', priority: 'Low', risk: 'green', lastUpdated: '2026-06-01', releaseImpacting: false, blocker: false }
+      ],
+      blockers: [
+        { key: 'APP-123', summary: 'Payment gateway timeout on retry', assignee: 'Alice', status: 'Blocked', priority: 'Critical', risk: 'red', lastUpdated: '2026-06-02', releaseImpacting: true, blocker: true }
+      ],
+      staleTickets: [
+        { key: 'APP-1011', summary: 'Refresh accessibility of order summary', assignee: 'Alice', status: 'In Progress', priority: 'Medium', risk: 'amber', lastUpdated: '2026-05-28', releaseImpacting: false, blocker: false }
+      ],
+      releaseImpacting: [
+        { key: 'APP-123', summary: 'Payment gateway timeout on retry', assignee: 'Alice', status: 'Blocked', priority: 'Critical', risk: 'red', lastUpdated: '2026-06-02', releaseImpacting: true, blocker: true },
+        { key: 'APP-456', summary: 'Cart totals rounding mismatch', assignee: 'Bob', status: 'In Progress', priority: 'High', risk: 'amber', lastUpdated: '2026-06-01', releaseImpacting: true, blocker: false }
+      ],
+      notes: ''
+    };
+
+    /* ---- 2. localStorage helpers (namespaced per dashboard) ---- */
+    const LS_KEY = 'dgh.daily-scrum.v1';
+    /** Read persisted state, returning safe defaults on any error. */
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(LS_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return { ...defaultState(), ...parsed };
+      } catch (err) {
+        console.warn('Could not read saved state; using defaults.', err);
+        return defaultState();
+      }
+    }
+    function defaultState() {
+      return { checked: {}, notes: DEMO_MODEL.notes || '', filters: { assignee: '', rag: '', onlyBlockers: false } };
+    }
+    /** Persist immutably: callers pass a new state object. */
+    function saveState(state) {
+      try {
+        localStorage.setItem(LS_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.error('Could not save state.', err);
+      }
+    }
+
+    // We keep a single in-memory state object and always replace it (no mutation).
+    let state = loadState();
+
+    /* ---- small DOM utilities ---- */
+    const $ = (sel, root = document) => root.querySelector(sel);
+    function el(tag, attrs = {}, children = []) {
+      const node = document.createElement(tag);
+      Object.entries(attrs).forEach(([k, v]) => {
+        if (k === 'class') node.className = v;
+        else if (k === 'html') node.innerHTML = v;
+        else if (k.startsWith('on') && typeof v === 'function') node.addEventListener(k.slice(2), v);
+        else if (v !== null && v !== undefined) node.setAttribute(k, v);
+      });
+      (Array.isArray(children) ? children : [children]).forEach(c => {
+        if (c == null) return;
+        node.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+      });
+      return node;
+    }
+    const RAG_LABEL = { red: 'RED', amber: 'AMBER', green: 'GREEN' };
+    function ragBadge(risk) {
+      return el('span', { class: 'rag-badge rag-' + risk }, [
+        el('span', { class: 'rag-dot rag-' + risk, 'aria-hidden': 'true' }), RAG_LABEL[risk] || risk
+      ]);
+    }
+
+    /* ---- 3 + 4. Render grouped items honoring active filters ---- */
+    function passesFilter(item) {
+      const f = state.filters;
+      if (f.assignee && item.assignee !== f.assignee) return false;
+      if (f.rag && item.risk !== f.rag) return false;
+      if (f.onlyBlockers && !item.blocker) return false;
+      return true;
+    }
+
+    function renderItems() {
+      const root = $('#items-root');
+      root.textContent = '';
+      const visible = DEMO_MODEL.items.filter(passesFilter);
+      $('#visible-count').textContent = visible.length + ' of ' + DEMO_MODEL.items.length + ' items shown';
+
+      if (visible.length === 0) {
+        root.appendChild(el('p', { class: 'muted' }, 'No items match the current filters.'));
+        return;
+      }
+
+      // Group by assignee (Object.groupBy not assumed; build manually, immutably).
+      const groups = visible.reduce((acc, item) => {
+        const k = item.assignee || 'Unassigned';
+        return { ...acc, [k]: [...(acc[k] || []), item] };
+      }, {});
+
+      Object.keys(groups).sort().forEach(assignee => {
+        root.appendChild(el('div', { class: 'group-head' }, [
+          assignee, el('span', { class: 'muted', style: 'font-weight:400;font-size:12px;' },
+            '(' + groups[assignee].length + ')')
+        ]));
+        const ul = el('ul', { class: 'item-list' });
+        groups[assignee].forEach(item => ul.appendChild(itemRow(item, true)));
+        root.appendChild(ul);
+      });
+    }
+
+    /** Build one list row with a "mark discussed" checkbox. */
+    function itemRow(item, withCheckbox) {
+      const isChecked = !!state.checked[item.key];
+      const children = [];
+      if (withCheckbox) {
+        const cb = el('input', {
+          type: 'checkbox',
+          'aria-label': 'Mark ' + item.key + ' discussed',
+          onchange: (e) => {
+            // immutable update of the checked map
+            state = { ...state, checked: { ...state.checked, [item.key]: e.target.checked } };
+            saveState(state);
+            li.style.opacity = e.target.checked ? '0.55' : '1';
+          }
+        });
+        if (isChecked) cb.checked = true;
+        children.push(cb);
+      }
+      const body = el('div', { class: 'item-body' }, [
+        el('div', {}, [
+          el('span', { class: 'cell-key' }, item.key), ' — ', item.summary, ' '
+        ]),
+        el('div', { class: 'item-meta' },
+          item.status + ' · ' + (item.priority || '—') + ' · updated ' + (item.lastUpdated || '—')
+        )
+      ]);
+      // append the RAG badge inline at end of first line
+      body.firstChild.appendChild(ragBadge(item.risk));
+      children.push(body);
+
+      const li = el('li', {}, children);
+      if (isChecked) li.style.opacity = '0.55';
+      return li;
+    }
+
+    /** Render a simple read-only list (blockers / stale / release-impacting). */
+    function renderList(rootSel, items, emptyMsg) {
+      const root = $(rootSel);
+      root.textContent = '';
+      if (!items || items.length === 0) {
+        root.appendChild(el('li', { class: 'muted' }, emptyMsg));
+        return;
+      }
+      items.forEach(item => root.appendChild(itemRow(item, false)));
+    }
+
+    /* ---- 5. Export markdown stand-up summary ---- */
+    function buildSummary() {
+      const m = DEMO_MODEL;
+      const lines = [];
+      lines.push('# Daily Scrum Summary — ' + m.sprint.name);
+      lines.push('');
+      lines.push('- Application: ' + m.meta.application);
+      lines.push('- Release: ' + m.release.name + ' (target ' + m.release.targetDate + ')');
+      lines.push('- Generated: ' + m.meta.generatedAt);
+      lines.push('- Overall RAG: ' + (RAG_LABEL[m.rag.overall] || m.rag.overall) +
+        ' (R:' + m.rag.counts.red + ' A:' + m.rag.counts.amber + ' G:' + m.rag.counts.green + ')');
+      lines.push('');
+      lines.push('## Blockers');
+      if (m.blockers.length === 0) lines.push('- None');
+      m.blockers.forEach(b => lines.push('- [' + RAG_LABEL[b.risk] + '] ' + b.key + ' ' + b.summary + ' (' + b.assignee + ')'));
+      lines.push('');
+      lines.push('## Stale tickets (>2 working days)');
+      if (m.staleTickets.length === 0) lines.push('- None');
+      m.staleTickets.forEach(s => lines.push('- ' + s.key + ' ' + s.summary + ' (last update ' + s.lastUpdated + ', ' + s.assignee + ')'));
+      lines.push('');
+      lines.push('## Release-impacting (' + m.release.name + ')');
+      if (m.releaseImpacting.length === 0) lines.push('- None');
+      m.releaseImpacting.forEach(r => lines.push('- [' + RAG_LABEL[r.risk] + '] ' + r.key + ' ' + r.summary + ' (' + r.assignee + ')'));
+      lines.push('');
+      lines.push('## Discussed this stand-up');
+      const discussed = Object.keys(state.checked).filter(k => state.checked[k]);
+      if (discussed.length === 0) lines.push('- (none marked)');
+      discussed.forEach(k => lines.push('- ' + k));
+      lines.push('');
+      lines.push('## Meeting notes');
+      lines.push(state.notes && state.notes.trim() ? state.notes.trim() : '(none)');
+      return lines.join('\n');
+    }
+
+    function toast(msg) {
+      const t = $('#toast');
+      t.textContent = msg;
+      t.classList.add('is-visible');
+      window.setTimeout(() => t.classList.remove('is-visible'), 2200);
+    }
+
+    async function exportSummary() {
+      const text = buildSummary();
+      // Prefer clipboard; fall back to a downloaded .md file.
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          toast('Summary copied to clipboard');
+          return;
+        }
+        throw new Error('clipboard unavailable');
+      } catch (err) {
+        const blob = new Blob([text], { type: 'text/markdown' });
+        const url = URL.createObjectURL(blob);
+        const a = el('a', { href: url, download: 'daily-scrum-summary.md' });
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        toast('Summary downloaded as Markdown');
+      }
+    }
+
+    /* ---- Wire up controls + restore persisted state ---- */
+    function hydrateControls() {
+      const fa = $('#f-assignee'), fr = $('#f-rag'), fb = $('#f-blockers'), notes = $('#notes');
+
+      // Restore filter values from state
+      fa.value = state.filters.assignee || '';
+      fr.value = state.filters.rag || '';
+      fb.checked = !!state.filters.onlyBlockers;
+      notes.value = state.notes || '';
+
+      // Filter change handlers (immutable state updates)
+      fa.addEventListener('change', () => {
+        state = { ...state, filters: { ...state.filters, assignee: fa.value } };
+        saveState(state); renderItems();
+      });
+      fr.addEventListener('change', () => {
+        state = { ...state, filters: { ...state.filters, rag: fr.value } };
+        saveState(state); renderItems();
+      });
+      fb.addEventListener('change', () => {
+        state = { ...state, filters: { ...state.filters, onlyBlockers: fb.checked } };
+        saveState(state); renderItems();
+      });
+
+      // Notes auto-save
+      notes.addEventListener('input', () => {
+        state = { ...state, notes: notes.value };
+        saveState(state);
+      });
+
+      // Reset filters
+      $('#btn-clear').addEventListener('click', () => {
+        state = { ...state, filters: defaultState().filters };
+        saveState(state);
+        fa.value = ''; fr.value = ''; fb.checked = false;
+        renderItems();
+      });
+
+      // Export
+      $('#btn-export').addEventListener('click', exportSummary);
+    }
+
+    /* ---- Init ---- */
+    document.addEventListener('DOMContentLoaded', () => {
+      hydrateControls();
+      renderItems();
+      renderList('#blockers-root', DEMO_MODEL.blockers, 'No blockers reported.');
+      renderList('#stale-root', DEMO_MODEL.staleTickets, 'No stale tickets.');
+      renderList('#release-root', DEMO_MODEL.releaseImpacting, 'No release-impacting items.');
+    });
+  </script>
+</body>
+</html>

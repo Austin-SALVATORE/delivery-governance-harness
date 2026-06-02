@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "skill": "release-readiness",
+    "generatedAt": "2026-06-12T09:00:00Z",
+    "application": "ENTERPRISE_APP",
+    "sources": ["confluence", "jira", "bitbucket"]
+  },
+  "release": {
+    "name": "R2026.06",
+    "targetDate": "2026-06-18",
+    "releaseManager": "Charlie",
+    "deploymentWindow": {
+      "confirmed": true,
+      "start": "2026-06-18T22:00:00Z",
+      "end": "2026-06-18T23:30:00Z"
+    }
+  },
+  "decision": {
+    "recommendation": "conditional-go",
+    "rationale": "Scope is complete, SIT passed, and the deployment window is confirmed. Proceed only after UAT sign-off (APP-456) is recorded and the rollback rehearsal (APP-1011) passes; both have owned actions due 2026-06-16. If either remains open, escalate to no-go."
+  },
+  "rag": {
+    "overall": "red",
+    "counts": {
+      "red": 1,
+      "amber": 1,
+      "green": 3
+    }
+  },
+  "criteria": [
+    {
+      "name": "Scope complete",
+      "status": "green",
+      "evidence": "Jira filter: fixVersion=R2026.06 all Done; Bitbucket PRs #214, #221 merged.",
+      "owner": "Alice",
+      "requiredAction": "None"
+    },
+    {
+      "name": "SIT passed",
+      "status": "green",
+      "evidence": "Confluence: SIT cycle 2026-06-09 — all suites passed.",
+      "owner": "Bob",
+      "requiredAction": "None"
+    },
+    {
+      "name": "UAT signed off",
+      "status": "amber",
+      "evidence": "Confluence UAT page: business sign-off field pending on APP-456.",
+      "owner": "Charlie",
+      "requiredAction": "Collect business sign-off by 2026-06-16."
+    },
+    {
+      "name": "Rollback plan",
+      "status": "red",
+      "evidence": "Confluence rollback page exists but APP-1011 staging rehearsal log is empty.",
+      "owner": "Charlie",
+      "requiredAction": "Run staging dry-run before 2026-06-16; attach rehearsal log."
+    },
+    {
+      "name": "Deployment window",
+      "status": "green",
+      "evidence": "Confluence change-calendar entry: 2026-06-18 22:00–23:30 UTC confirmed.",
+      "owner": "Charlie",
+      "requiredAction": "None"
+    }
+  ],
+  "openRisks": [
+    {
+      "key": "APP-456",
+      "summary": "UAT sign-off pending from business owner",
+      "risk": "amber",
+      "owner": "Charlie",
+      "mitigation": "Daily follow-up; escalate to sponsor 2026-06-15."
+    },
+    {
+      "key": "APP-1011",
+      "summary": "Rollback rehearsal not yet executed",
+      "risk": "red",
+      "owner": "Charlie",
+      "mitigation": "Schedule staging dry-run 2026-06-15."
+    },
+    {
+      "key": "APP-789",
+      "summary": "Third-party API rate limit unverified at peak load",
+      "risk": "amber",
+      "owner": "Bob",
+      "mitigation": "Load test against sandbox 2026-06-14."
+    }
+  ]
+}

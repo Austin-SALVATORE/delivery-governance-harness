@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Content Freeze &middot; ENTERPRISE_APP &middot; R2026.06</title>
+
+  <!--
+    Content Freeze Dashboard
+    ------------------------------------------------------------------
+    Renders the "content-freeze" intermediate JSON model.
+    Field names mirror shared/schemas/content-freeze.schema.json:
+      meta, release{name,targetDate}, freezeDate, rag{overall,counts},
+      rows[]{ key, summary, assignee, status, priority, prStatus,
+              testStatus, signOffStatus, risk, requiredAction }
+
+    Freeze table columns (EXACT order, per spec):
+      Jira | Summary | Assignee | Status | Priority | PR Status |
+      Test Status | Sign-Off Status | Risk | Required Action
+
+    Self-contained: shared CSS via relative path, inline page JS.
+    Per-row "reviewed" checkboxes + filters persist via localStorage.
+  -->
+  <link rel="stylesheet" href="../css/enterprise-dashboard.css" />
+</head>
+<body>
+  <!-- ===================== HEADER ===================== -->
+  <header class="app-header">
+    <div class="app-header__inner">
+      <div class="app-header__title-group">
+        <h1>Content Freeze</h1>
+        <p class="app-header__subtitle">Freeze readiness &middot; R2026.06</p>
+      </div>
+      <ul class="meta-chips" aria-label="Context">
+        <li class="meta-chip"><strong>App:</strong>&nbsp;ENTERPRISE_APP</li>
+        <li class="meta-chip"><strong>Release:</strong>&nbsp;R2026.06</li>
+        <li class="meta-chip"><strong>Freeze date:</strong>&nbsp;2026-06-10</li>
+        <li class="meta-chip"><strong>Generated:</strong>&nbsp;2026-06-02 16:00</li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="app-main">
+
+    <!-- ===================== SUMMARY HEADER (RAG) ===================== -->
+    <section class="section" aria-labelledby="sum-h">
+      <div class="section__head">
+        <h2 id="sum-h">Freeze summary</h2>
+        <span class="status-pill rag-red"><span class="rag-dot" aria-hidden="true"></span> RED</span>
+      </div>
+      <div class="grid grid--kpi">
+        <div class="kpi">
+          <p class="kpi__label">Freeze date</p>
+          <p class="kpi__value" style="font-size:20px;">2026-06-10</p>
+          <p class="kpi__sub">Release R2026.06 (target 2026-06-15)</p>
+        </div>
+        <div class="kpi kpi--green">
+          <p class="kpi__label">Green</p>
+          <p class="kpi__value">2</p>
+          <p class="kpi__sub">Ready to freeze</p>
+        </div>
+        <div class="kpi kpi--amber">
+          <p class="kpi__label">Amber</p>
+          <p class="kpi__value">2</p>
+          <p class="kpi__sub">At risk</p>
+        </div>
+        <div class="kpi kpi--red">
+          <p class="kpi__label">Red</p>
+          <p class="kpi__value">1</p>
+          <p class="kpi__sub">Blocking freeze</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FREEZE TABLE ===================== -->
+    <section class="section" aria-labelledby="freeze-h">
+      <div class="section__head">
+        <h2 id="freeze-h">Freeze table</h2>
+        <span class="muted" id="row-count" aria-live="polite"></span>
+      </div>
+
+      <!-- Filter bar: by risk / assignee / status -->
+      <div class="filter-bar" role="group" aria-label="Filter freeze rows">
+        <div class="field">
+          <label for="f-risk">Risk</label>
+          <select id="f-risk">
+            <option value="">All risks</option>
+            <option value="red">Red</option>
+            <option value="amber">Amber</option>
+            <option value="green">Green</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-assignee">Assignee</label>
+          <select id="f-assignee">
+            <option value="">All assignees</option>
+            <option value="Alice">Alice</option>
+            <option value="Bob">Bob</option>
+            <option value="Charlie">Charlie</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-status">Status</label>
+          <select id="f-status">
+            <option value="">All statuses</option>
+            <option value="In Progress">In Progress</option>
+            <option value="In Review">In Review</option>
+            <option value="Done">Done</option>
+            <option value="Blocked">Blocked</option>
+          </select>
+        </div>
+        <div class="btn-group" style="margin-left:auto;">
+          <button type="button" class="btn btn--secondary" id="btn-reset">Reset filters</button>
+          <button type="button" class="btn btn--primary" id="btn-export">Export table</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col" class="col-check">Reviewed</th>
+              <th scope="col">Jira</th>
+              <th scope="col">Summary</th>
+              <th scope="col">Assignee</th>
+              <th scope="col">Status</th>
+              <th scope="col">Priority</th>
+              <th scope="col">PR Status</th>
+              <th scope="col">Test Status</th>
+              <th scope="col">Sign-Off Status</th>
+              <th scope="col">Risk</th>
+              <th scope="col">Required Action</th>
+            </tr>
+          </thead>
+          <tbody id="freeze-body"><!-- rendered by JS --></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    Delivery Governance Harness &middot; content-freeze Skill &middot; ENTERPRISE_APP &middot; demo data only.
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ===================== PAGE SCRIPT (inline, vanilla JS) ===================== -->
+  <script>
+    'use strict';
+
+    /* ---- DEMO MODEL (matches content-freeze.schema.json) ---- */
+    const DEMO_MODEL = {
+      meta: { skill: 'content-freeze', generatedAt: '2026-06-02T16:00:00Z', application: 'ENTERPRISE_APP', sources: ['jira', 'bitbucket'] },
+      release: { name: 'R2026.06', targetDate: '2026-06-15' },
+      freezeDate: '2026-06-10',
+      rag: { overall: 'red', counts: { red: 1, amber: 2, green: 2 } },
+      rows: [
+        { key: 'APP-123', summary: 'Payment gateway timeout on retry', assignee: 'Alice', status: 'Blocked', priority: 'Critical', prStatus: 'Open', testStatus: 'Failed', signOffStatus: 'Pending', risk: 'red', requiredAction: 'Resolve vendor timeout; re-run payments regression before freeze' },
+        { key: 'APP-456', summary: 'Cart totals rounding mismatch', assignee: 'Bob', status: 'In Review', priority: 'High', prStatus: 'In Review', testStatus: 'In Progress', signOffStatus: 'Pending', risk: 'amber', requiredAction: 'Complete PR review and finish regression' },
+        { key: 'APP-789', summary: 'Add audit log to checkout service', assignee: 'Charlie', status: 'In Review', priority: 'Medium', prStatus: 'In Review', testStatus: 'Passed', signOffStatus: 'Pending', risk: 'amber', requiredAction: 'Obtain sign-off from service owner' },
+        { key: 'APP-1011', summary: 'Refresh accessibility of order summary', assignee: 'Alice', status: 'Done', priority: 'Medium', prStatus: 'Merged', testStatus: 'Passed', signOffStatus: 'Approved', risk: 'green', requiredAction: '—' },
+        { key: 'APP-1042', summary: 'Update checkout copy for new T&Cs', assignee: 'Bob', status: 'Done', priority: 'Low', prStatus: 'Merged', testStatus: 'Passed', signOffStatus: 'Approved', risk: 'green', requiredAction: '—' }
+      ]
+    };
+
+    const RAG_LABEL = { red: 'RED', amber: 'AMBER', green: 'GREEN' };
+    const $ = (s, r = document) => r.querySelector(s);
+    function el(tag, attrs = {}, children = []) {
+      const n = document.createElement(tag);
+      Object.entries(attrs).forEach(([k, v]) => {
+        if (k === 'class') n.className = v;
+        else if (k.startsWith('on') && typeof v === 'function') n.addEventListener(k.slice(2), v);
+        else if (v != null) n.setAttribute(k, v);
+      });
+      (Array.isArray(children) ? children : [children]).forEach(c => {
+        if (c == null) return;
+        n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+      });
+      return n;
+    }
+    function ragBadge(risk) {
+      return el('span', { class: 'rag-badge rag-' + risk }, [
+        el('span', { class: 'rag-dot rag-' + risk, 'aria-hidden': 'true' }), RAG_LABEL[risk] || risk
+      ]);
+    }
+    function priorityTag(p) {
+      const cls = p === 'Critical' ? 'tag tag--critical' : p === 'High' ? 'tag tag--high' : 'tag';
+      return el('span', { class: cls }, p || '—');
+    }
+
+    /* ---- localStorage: persist reviewed checkboxes + filters ---- */
+    const LS_KEY = 'dgh.content-freeze.v1';
+    function defaultState() {
+      return { reviewed: {}, filters: { risk: '', assignee: '', status: '' } };
+    }
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(LS_KEY);
+        return raw ? { ...defaultState(), ...JSON.parse(raw) } : defaultState();
+      } catch (err) {
+        console.warn('Could not read saved state; using defaults.', err);
+        return defaultState();
+      }
+    }
+    function saveState(s) {
+      try { localStorage.setItem(LS_KEY, JSON.stringify(s)); }
+      catch (err) { console.error('Could not save state.', err); }
+    }
+    let state = loadState();
+
+    /* ---- Filtering ---- */
+    function passes(row) {
+      const f = state.filters;
+      if (f.risk && row.risk !== f.risk) return false;
+      if (f.assignee && row.assignee !== f.assignee) return false;
+      if (f.status && row.status !== f.status) return false;
+      return true;
+    }
+
+    /* ---- Render freeze table ---- */
+    function renderTable() {
+      const body = $('#freeze-body');
+      body.textContent = '';
+      const rows = DEMO_MODEL.rows.filter(passes);
+      $('#row-count').textContent = rows.length + ' of ' + DEMO_MODEL.rows.length + ' rows shown';
+
+      if (rows.length === 0) {
+        body.appendChild(el('tr', {}, el('td', { colspan: '11', class: 'muted' }, 'No rows match the current filters.')));
+        return;
+      }
+
+      rows.forEach(row => {
+        const reviewed = !!state.reviewed[row.key];
+        const cb = el('input', {
+          type: 'checkbox',
+          'aria-label': 'Mark ' + row.key + ' reviewed',
+          onchange: (e) => {
+            state = { ...state, reviewed: { ...state.reviewed, [row.key]: e.target.checked } };
+            saveState(state);
+            tr.classList.toggle('is-checked', e.target.checked);
+          }
+        });
+        if (reviewed) cb.checked = true;
+
+        const tr = el('tr', { class: reviewed ? 'is-checked' : '' }, [
+          el('td', { class: 'col-check' }, cb),
+          el('td', { class: 'cell-key' }, row.key),
+          el('td', {}, row.summary),
+          el('td', {}, row.assignee || '—'),
+          el('td', {}, row.status),
+          el('td', {}, priorityTag(row.priority)),
+          el('td', {}, row.prStatus || '—'),
+          el('td', {}, row.testStatus || '—'),
+          el('td', {}, row.signOffStatus || '—'),
+          el('td', {}, ragBadge(row.risk)),
+          el('td', {}, row.requiredAction || '—')
+        ]);
+        body.appendChild(tr);
+      });
+    }
+
+    /* ---- Export the (filtered) table as markdown ---- */
+    function toast(msg) {
+      const t = $('#toast');
+      t.textContent = msg;
+      t.classList.add('is-visible');
+      window.setTimeout(() => t.classList.remove('is-visible'), 2200);
+    }
+    function buildExport() {
+      const rows = DEMO_MODEL.rows.filter(passes);
+      const head = ['Jira', 'Summary', 'Assignee', 'Status', 'Priority', 'PR Status', 'Test Status', 'Sign-Off Status', 'Risk', 'Required Action', 'Reviewed'];
+      const lines = [];
+      lines.push('# Content Freeze — ' + DEMO_MODEL.release.name + ' (freeze ' + DEMO_MODEL.freezeDate + ')');
+      lines.push('');
+      lines.push('| ' + head.join(' | ') + ' |');
+      lines.push('| ' + head.map(() => '---').join(' | ') + ' |');
+      rows.forEach(r => {
+        lines.push('| ' + [
+          r.key, r.summary, r.assignee || '—', r.status, r.priority || '—',
+          r.prStatus || '—', r.testStatus || '—', r.signOffStatus || '—',
+          RAG_LABEL[r.risk], r.requiredAction || '—',
+          state.reviewed[r.key] ? 'Yes' : 'No'
+        ].join(' | ') + ' |');
+      });
+      return lines.join('\n');
+    }
+    async function exportTable() {
+      const text = buildExport();
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          toast('Freeze table copied to clipboard');
+          return;
+        }
+        throw new Error('clipboard unavailable');
+      } catch (err) {
+        const blob = new Blob([text], { type: 'text/markdown' });
+        const url = URL.createObjectURL(blob);
+        const a = el('a', { href: url, download: 'content-freeze-R2026.06.md' });
+        document.body.appendChild(a); a.click(); a.remove();
+        URL.revokeObjectURL(url);
+        toast('Freeze table downloaded as Markdown');
+      }
+    }
+
+    /* ---- Wire up + init ---- */
+    document.addEventListener('DOMContentLoaded', () => {
+      const fr = $('#f-risk'), fa = $('#f-assignee'), fs = $('#f-status');
+      fr.value = state.filters.risk || '';
+      fa.value = state.filters.assignee || '';
+      fs.value = state.filters.status || '';
+
+      fr.addEventListener('change', () => { state = { ...state, filters: { ...state.filters, risk: fr.value } }; saveState(state); renderTable(); });
+      fa.addEventListener('change', () => { state = { ...state, filters: { ...state.filters, assignee: fa.value } }; saveState(state); renderTable(); });
+      fs.addEventListener('change', () => { state = { ...state, filters: { ...state.filters, status: fs.value } }; saveState(state); renderTable(); });
+
+      $('#btn-reset').addEventListener('click', () => {
+        state = { ...state, filters: defaultState().filters };
+        saveState(state);
+        fr.value = ''; fa.value = ''; fs.value = '';
+        renderTable();
+      });
+      $('#btn-export').addEventListener('click', exportTable);
+
+      renderTable();
+    });
+  </script>
+</body>
+</html>

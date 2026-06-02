@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<!--
+  =============================================================================
+  Delivery Governance Harness — Release Note Announcement Email
+  OUTLOOK-COMPATIBLE (illustrative fake data)
+  =============================================================================
+  Renders examples/email.example.json (meta.skill = "release-note-generator")
+  Outlook-safe: table-based layout, 100% inline CSS, fixed 640px container,
+  bgcolor attributes for colored cells, web-safe fonts, no external assets.
+  =============================================================================
+-->
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>[ENTERPRISE_APP] Release Note — R2026.06 is live</title>
+  <style type="text/css">
+    body { margin:0; padding:0; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%; }
+    table { border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt; }
+  </style>
+</head>
+<body bgcolor="#eef1f4" style="margin:0; padding:0; background-color:#eef1f4;">
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#eef1f4" style="background-color:#eef1f4;">
+    <tr>
+      <td align="center" style="padding:20px 10px;">
+
+        <table role="presentation" width="640" cellpadding="0" cellspacing="0" border="0" align="center" style="width:640px; max-width:640px; background-color:#ffffff;" bgcolor="#ffffff">
+
+          <!-- ============ HEADER: app + release + RAG badge ============ -->
+          <tr>
+            <td bgcolor="#1f2d3d" style="background-color:#1f2d3d; padding:20px 24px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td align="left" style="font-family:Arial,Helvetica,sans-serif; font-size:12px; line-height:16px; color:#9fb3c8; letter-spacing:1px; text-transform:uppercase;">
+                    ENTERPRISE_APP &nbsp;&bull;&nbsp; Delivery Governance Harness
+                  </td>
+                  <!-- RAG badge as a colored cell (no image). AMBER = #f39c12 -->
+                  <td align="right">
+                    <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="right">
+                      <tr>
+                        <td bgcolor="#f39c12" style="background-color:#f39c12; padding:5px 12px; font-family:Arial,Helvetica,sans-serif; font-size:12px; font-weight:bold; line-height:14px; color:#ffffff; border-radius:3px;">
+                          RAG: AMBER
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+                <tr>
+                  <td colspan="2" style="font-family:Arial,Helvetica,sans-serif; font-size:22px; line-height:28px; color:#ffffff; font-weight:bold; padding-top:10px;">
+                    Release Note &mdash; R2026.06 is live
+                  </td>
+                </tr>
+                <tr>
+                  <td colspan="2" style="font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:18px; color:#9fb3c8; padding-top:4px;">
+                    Deployed 2026-06-18 &nbsp;&bull;&nbsp; Release Manager: Charlie &nbsp;&bull;&nbsp; Sprint 42
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ============ EXECUTIVE SUMMARY LINE ============ -->
+          <tr>
+            <td style="padding:24px 24px 8px 24px; font-family:Arial,Helvetica,sans-serif; font-size:15px; line-height:22px; color:#1f2d3d;">
+              <strong>Summary:</strong> ENTERPRISE_APP R2026.06 shipped on 2026-06-18 with one new feature, one bug fix, and one technical change. Rollback automation (APP-1011) is deferred to R2026.07 and tracked as an open risk.
+            </td>
+          </tr>
+
+          <!-- ============ WHAT'S NEW (list section) ============ -->
+          <tr>
+            <td style="padding:18px 24px 4px 24px; font-family:Arial,Helvetica,sans-serif; font-size:16px; line-height:20px; color:#1f2d3d; font-weight:bold;">
+              What&rsquo;s new
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:6px 24px 4px 24px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td valign="top" style="padding:4px 8px 4px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; line-height:20px; color:#27ae60;">&bull;</td>
+                  <td style="padding:4px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; line-height:20px; color:#1f2d3d;"><strong>APP-123</strong> &mdash; Saved-search shortcuts on the checkout dashboard (Alice)</td>
+                </tr>
+                <tr>
+                  <td valign="top" style="padding:4px 8px 4px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; line-height:20px; color:#27ae60;">&bull;</td>
+                  <td style="padding:4px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; line-height:20px; color:#1f2d3d;"><strong>APP-456</strong> &mdash; Payment gateway timeout on retry no longer double-charges (Bob)</td>
+                </tr>
+                <tr>
+                  <td valign="top" style="padding:4px 8px 4px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; line-height:20px; color:#27ae60;">&bull;</td>
+                  <td style="padding:4px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; line-height:20px; color:#1f2d3d;"><strong>APP-789</strong> &mdash; Search indexing moved to an incremental batch pipeline (Bob)</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ============ RELEASE HIGHLIGHTS TABLE ============ -->
+          <tr>
+            <td style="padding:20px 24px 4px 24px; font-family:Arial,Helvetica,sans-serif; font-size:16px; line-height:20px; color:#1f2d3d; font-weight:bold;">
+              Release highlights
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:8px 24px 4px 24px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #d6dce1;">
+                <tr bgcolor="#f4f6f8" style="background-color:#f4f6f8;">
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:12px; line-height:16px; color:#52606d; font-weight:bold; border-bottom:1px solid #d6dce1;">Key</td>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:12px; line-height:16px; color:#52606d; font-weight:bold; border-bottom:1px solid #d6dce1; border-left:1px solid #d6dce1;">Summary</td>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:12px; line-height:16px; color:#52606d; font-weight:bold; border-bottom:1px solid #d6dce1; border-left:1px solid #d6dce1;">Section</td>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:12px; line-height:16px; color:#52606d; font-weight:bold; border-bottom:1px solid #d6dce1; border-left:1px solid #d6dce1;">Author</td>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:12px; line-height:16px; color:#52606d; font-weight:bold; border-bottom:1px solid #d6dce1; border-left:1px solid #d6dce1;">Status</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:18px; color:#1f2d3d; border-bottom:1px solid #e7ebee;">APP-123</td>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:18px; color:#1f2d3d; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">Saved-search shortcuts on checkout dashboard</td>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:18px; color:#52606d; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">New Feature</td>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:18px; color:#1f2d3d; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">Alice</td>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:18px; color:#52606d; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">Done &mdash; merged</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:18px; color:#1f2d3d; border-bottom:1px solid #e7ebee;">APP-456</td>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:18px; color:#1f2d3d; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">Payment retry double-charge fixed</td>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:18px; color:#52606d; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">Bug Fix</td>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:18px; color:#1f2d3d; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">Bob</td>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:18px; color:#52606d; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">Done &mdash; merged</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:18px; color:#1f2d3d; border-bottom:1px solid #e7ebee;">APP-789</td>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:18px; color:#1f2d3d; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">Incremental search indexing pipeline</td>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:18px; color:#52606d; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">Technical Change</td>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:18px; color:#1f2d3d; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">Bob</td>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:18px; color:#52606d; border-bottom:1px solid #e7ebee; border-left:1px solid #e7ebee;">Merged</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:18px; color:#1f2d3d;">APP-1011</td>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:18px; color:#1f2d3d; border-left:1px solid #e7ebee;">Rollback automation (not rehearsed)</td>
+                  <td align="left" style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:18px; color:#52606d; border-left:1px solid #e7ebee;">Known Issue</td>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:18px; color:#1f2d3d; border-left:1px solid #e7ebee;">Charlie</td>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:18px; color:#52606d; border-left:1px solid #e7ebee;">Deferred to R2026.07</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ============ DEPLOYMENT & ROLLBACK (text section) ============ -->
+          <tr>
+            <td style="padding:20px 24px 4px 24px; font-family:Arial,Helvetica,sans-serif; font-size:16px; line-height:20px; color:#1f2d3d; font-weight:bold;">
+              Deployment &amp; rollback
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:6px 24px 4px 24px; font-family:Arial,Helvetica,sans-serif; font-size:14px; line-height:20px; color:#1f2d3d;">
+              Deployed via blue/green cutover during the confirmed 2026-06-18 22:00&ndash;23:30 UTC window. Rollback for R2026.06 is the manual blue/green revert (owner: Charlie, &lt; 10 minutes); automated rollback scripts (APP-1011) are deferred.
+            </td>
+          </tr>
+
+          <!-- ============ OPEN RISKS TABLE ============ -->
+          <tr>
+            <td style="padding:20px 24px 4px 24px; font-family:Arial,Helvetica,sans-serif; font-size:16px; line-height:20px; color:#1f2d3d; font-weight:bold;">
+              Open risks
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:8px 24px 4px 24px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #d6dce1;">
+                <tr bgcolor="#f4f6f8" style="background-color:#f4f6f8;">
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:12px; line-height:16px; color:#52606d; font-weight:bold; border-bottom:1px solid #d6dce1;">Key</td>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:12px; line-height:16px; color:#52606d; font-weight:bold; border-bottom:1px solid #d6dce1; border-left:1px solid #d6dce1;">Summary</td>
+                  <td align="center" style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:12px; line-height:16px; color:#52606d; font-weight:bold; border-bottom:1px solid #d6dce1; border-left:1px solid #d6dce1;">Risk</td>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:12px; line-height:16px; color:#52606d; font-weight:bold; border-bottom:1px solid #d6dce1; border-left:1px solid #d6dce1;">Owner</td>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:12px; line-height:16px; color:#52606d; font-weight:bold; border-bottom:1px solid #d6dce1; border-left:1px solid #d6dce1;">Required action</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:18px; color:#1f2d3d;">APP-1011</td>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:18px; color:#1f2d3d; border-left:1px solid #e7ebee;">Rollback automation not rehearsed; manual procedure in use</td>
+                  <td align="center" bgcolor="#f39c12" style="background-color:#f39c12; padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:11px; line-height:14px; color:#ffffff; font-weight:bold; border-left:1px solid #e7ebee;">AMBER</td>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:18px; color:#1f2d3d; border-left:1px solid #e7ebee;">Charlie</td>
+                  <td style="padding:8px 10px; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:18px; color:#52606d; border-left:1px solid #e7ebee;">Assign owner and confirm ETA; rehearse staging dry-run in R2026.07</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ============ CALL TO ACTION ============ -->
+          <tr>
+            <td style="padding:22px 24px 8px 24px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#1f2d3d" style="background-color:#1f2d3d;">
+                <tr>
+                  <td style="padding:16px 18px; font-family:Arial,Helvetica,sans-serif; font-size:14px; line-height:20px; color:#ffffff;">
+                    <strong style="font-size:13px; text-transform:uppercase; letter-spacing:1px; color:#9fb3c8;">Next step</strong><br />
+                    Review the full release note in Confluence and report any post-release issues to the release channel.<br />
+                    <span style="color:#9fb3c8;">Owner:</span> <strong>Charlie</strong> &nbsp;&nbsp;&bull;&nbsp;&nbsp; <span style="color:#9fb3c8;">By:</span> <strong>2026-06-20</strong>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ============ FOOTER DISCLAIMER ============ -->
+          <tr>
+            <td bgcolor="#f4f6f8" style="background-color:#f4f6f8; padding:16px 24px; border-top:1px solid #d6dce1; font-family:Arial,Helvetica,sans-serif; font-size:11px; line-height:16px; color:#7b8794;">
+              Generated by Delivery Governance Harness &mdash; illustrative fake data. Skill: release-note-generator &nbsp;&bull;&nbsp; Application: ENTERPRISE_APP &nbsp;&bull;&nbsp; Release: R2026.06 &nbsp;&bull;&nbsp; Generated 2026-06-17T09:00:00Z. Not for production decision-making.
+            </td>
+          </tr>
+
+        </table>
+
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>

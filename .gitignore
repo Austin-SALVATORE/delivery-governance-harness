@@ -1,0 +1,43 @@
+# ---------------------------------------------------------------------------
+# Delivery Governance Harness — .gitignore
+# ---------------------------------------------------------------------------
+
+# Node / tooling
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+.pnpm-store/
+
+# Environment & secrets (NEVER commit secrets — see docs/safety-and-anonymization.md)
+.env
+.env.*
+*.local
+secrets/
+*.pem
+*.key
+
+# Generated / transient outputs
+# Daily Scrum dashboards are transient by design — do not commit generated runs.
+out/
+output/
+generated/
+*.generated.html
+*.generated.md
+tmp/
+.cache/
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# Logs
+*.log
+
+# OpenCode / agent runtime local state
+.opencode/

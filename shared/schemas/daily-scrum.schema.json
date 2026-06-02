@@ -1,0 +1,99 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://delivery-governance-harness/schemas/daily-scrum.schema.json",
+  "title": "Daily Scrum Intermediate Model",
+  "description": "Validated intermediate JSON produced by the daily-scrum Skill before rendering the transient dashboard. Read-only; never persisted beyond the working day.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["meta", "sprint", "release", "rag", "items"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["skill", "generatedAt", "application"],
+      "properties": {
+        "skill": { "const": "daily-scrum" },
+        "generatedAt": { "type": "string", "format": "date-time" },
+        "application": { "type": "string", "examples": ["ENTERPRISE_APP"] },
+        "sources": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["jira", "confluence", "bitbucket"] }
+        }
+      }
+    },
+    "sprint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "startDate", "endDate"],
+      "properties": {
+        "name": { "type": "string", "examples": ["Sprint 42"] },
+        "startDate": { "type": "string", "format": "date" },
+        "endDate": { "type": "string", "format": "date" },
+        "goal": { "type": "string" }
+      }
+    },
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "examples": ["R2026.06"] },
+        "targetDate": { "type": "string", "format": "date" }
+      }
+    },
+    "rag": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["overall", "counts"],
+      "properties": {
+        "overall": { "type": "string", "enum": ["red", "amber", "green"] },
+        "counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["red", "amber", "green"],
+          "properties": {
+            "red": { "type": "integer", "minimum": 0 },
+            "amber": { "type": "integer", "minimum": 0 },
+            "green": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/item" }
+    },
+    "blockers": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/item" }
+    },
+    "staleTickets": {
+      "type": "array",
+      "description": "Tickets with no update for more than 2 working days.",
+      "items": { "$ref": "#/definitions/item" }
+    },
+    "releaseImpacting": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/item" }
+    },
+    "notes": { "type": "string", "description": "Free-text meeting notes seed." }
+  },
+  "definitions": {
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "summary", "status", "risk"],
+      "properties": {
+        "key": { "type": "string", "examples": ["APP-123"] },
+        "summary": { "type": "string" },
+        "assignee": { "type": "string", "examples": ["Alice", "Bob", "Charlie"] },
+        "status": { "type": "string", "examples": ["To Do", "In Progress", "In Review", "Done", "Blocked"] },
+        "priority": { "type": "string", "enum": ["Low", "Medium", "High", "Critical"] },
+        "risk": { "type": "string", "enum": ["red", "amber", "green"] },
+        "lastUpdated": { "type": "string", "format": "date" },
+        "releaseImpacting": { "type": "boolean" },
+        "blocker": { "type": "boolean" }
+      }
+    }
+  }
+}

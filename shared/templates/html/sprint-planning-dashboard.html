@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sprint Planning &middot; ENTERPRISE_APP &middot; Sprint 42</title>
+
+  <!--
+    Sprint Planning Dashboard
+    ------------------------------------------------------------------
+    Renders the "sprint-planning" intermediate JSON model.
+    Field names mirror shared/schemas/sprint-planning.schema.json:
+      meta, sprint{name,startDate,endDate,goal},
+      capacity{totalPoints,committedPoints,members[]{name,role,availablePoints}},
+      candidates[]{key,summary,points,priority,suggestedAssignee,risk,dependencies[]},
+      dependencies[]{from,to,description,risk},
+      risks[]{description,risk,mitigation}
+
+    Self-contained: shared CSS via relative path, inline page JS.
+    Toggle state (e.g. group candidates by assignee) persists via localStorage.
+    Print-friendly.
+  -->
+  <link rel="stylesheet" href="../css/enterprise-dashboard.css" />
+</head>
+<body>
+  <!-- ===================== HEADER ===================== -->
+  <header class="app-header">
+    <div class="app-header__inner">
+      <div class="app-header__title-group">
+        <h1>Sprint Planning</h1>
+        <p class="app-header__subtitle">Capacity &amp; candidate scope &middot; Sprint 42</p>
+      </div>
+      <ul class="meta-chips" aria-label="Context">
+        <li class="meta-chip"><strong>App:</strong>&nbsp;ENTERPRISE_APP</li>
+        <li class="meta-chip"><strong>Sprint:</strong>&nbsp;Sprint 42</li>
+        <li class="meta-chip"><strong>Dates:</strong>&nbsp;2026-06-03 &rarr; 2026-06-16</li>
+        <li class="meta-chip"><strong>Release:</strong>&nbsp;R2026.06</li>
+        <li class="meta-chip"><strong>Generated:</strong>&nbsp;2026-06-02 11:00</li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="app-main">
+
+    <!-- ===================== CAPACITY SUMMARY ===================== -->
+    <section class="section" aria-labelledby="cap-h">
+      <div class="section__head">
+        <h2 id="cap-h">Capacity summary</h2>
+        <span class="muted">Goal: Stabilise payments &amp; close R2026.06 scope</span>
+      </div>
+      <div class="grid grid--kpi">
+        <div class="kpi">
+          <p class="kpi__label">Total capacity</p>
+          <p class="kpi__value">34</p>
+          <p class="kpi__sub">story points</p>
+        </div>
+        <div class="kpi kpi--amber">
+          <p class="kpi__label">Committed</p>
+          <p class="kpi__value">31</p>
+          <p class="kpi__sub">91% of capacity</p>
+        </div>
+        <div class="kpi kpi--green">
+          <p class="kpi__label">Headroom</p>
+          <p class="kpi__value">3</p>
+          <p class="kpi__sub">points remaining</p>
+        </div>
+        <div class="kpi">
+          <p class="kpi__label">Candidates</p>
+          <p class="kpi__value">5</p>
+          <p class="kpi__sub">proposed items</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:24px;">Per-member availability</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Member</th>
+              <th scope="col">Role</th>
+              <th scope="col">Available points</th>
+            </tr>
+          </thead>
+          <tbody id="members-body"><!-- rendered by JS --></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===================== CANDIDATE SCOPE ===================== -->
+    <section class="section" aria-labelledby="cand-h">
+      <div class="section__head">
+        <h2 id="cand-h">Candidate scope</h2>
+        <label class="checkbox-inline no-print">
+          <input type="checkbox" id="toggle-group" /> Group by suggested assignee
+        </label>
+      </div>
+
+      <div class="btn-group no-print" style="margin-bottom:16px;">
+        <button type="button" class="btn btn--primary" onclick="window.print()">Print / PDF</button>
+      </div>
+
+      <!-- Flat table view (default) -->
+      <div id="candidates-flat">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Key</th>
+                <th scope="col">Summary</th>
+                <th scope="col">Points</th>
+                <th scope="col">Priority</th>
+                <th scope="col">Suggested assignee</th>
+                <th scope="col">Risk</th>
+                <th scope="col">Dependencies</th>
+              </tr>
+            </thead>
+            <tbody id="candidates-body"><!-- rendered by JS --></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Grouped view (toggled) -->
+      <div id="candidates-grouped" hidden><!-- rendered by JS --></div>
+    </section>
+
+    <!-- ===================== DEPENDENCIES ===================== -->
+    <section class="section" aria-labelledby="dep-h">
+      <h2 id="dep-h">Dependencies</h2>
+      <ul class="item-list" id="deps-root"><!-- rendered by JS --></ul>
+    </section>
+
+    <!-- ===================== RISK ANALYSIS ===================== -->
+    <section class="section" aria-labelledby="risk-h">
+      <h2 id="risk-h">Risk analysis</h2>
+      <ul class="item-list" id="risks-root"><!-- rendered by JS --></ul>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    Delivery Governance Harness &middot; sprint-planning Skill &middot; ENTERPRISE_APP &middot; demo data only.
+  </footer>
+
+  <!-- ===================== PAGE SCRIPT (inline, vanilla JS) ===================== -->
+  <script>
+    'use strict';
+
+    /* ---- DEMO MODEL (matches sprint-planning.schema.json) ---- */
+    const DEMO_MODEL = {
+      meta: { skill: 'sprint-planning', generatedAt: '2026-06-02T11:00:00Z', application: 'ENTERPRISE_APP', sources: ['jira', 'confluence'] },
+      sprint: { name: 'Sprint 42', startDate: '2026-06-03', endDate: '2026-06-16', goal: 'Stabilise payments & close R2026.06 scope' },
+      capacity: {
+        totalPoints: 34, committedPoints: 31,
+        members: [
+          { name: 'Alice', role: 'Developer', availablePoints: 13 },
+          { name: 'Bob', role: 'Developer', availablePoints: 13 },
+          { name: 'Charlie', role: 'QA', availablePoints: 8 }
+        ]
+      },
+      candidates: [
+        { key: 'APP-123', summary: 'Payment gateway timeout on retry', points: 8, priority: 'Critical', suggestedAssignee: 'Alice', risk: 'red', dependencies: ['APP-456'] },
+        { key: 'APP-456', summary: 'Cart totals rounding mismatch', points: 5, priority: 'High', suggestedAssignee: 'Bob', risk: 'amber', dependencies: [] },
+        { key: 'APP-789', summary: 'Add audit log to checkout service', points: 5, priority: 'Medium', suggestedAssignee: 'Bob', risk: 'green', dependencies: [] },
+        { key: 'APP-1011', summary: 'Refresh accessibility of order summary', points: 5, priority: 'Medium', suggestedAssignee: 'Alice', risk: 'amber', dependencies: [] },
+        { key: 'APP-1099', summary: 'Regression suite for payments flow', points: 8, priority: 'High', suggestedAssignee: 'Charlie', risk: 'amber', dependencies: ['APP-123'] }
+      ],
+      dependencies: [
+        { from: 'APP-123', to: 'APP-456', description: 'Timeout fix relies on corrected cart totals', risk: 'amber' },
+        { from: 'APP-1099', to: 'APP-123', description: 'Regression cannot complete until timeout fix merges', risk: 'red' }
+      ],
+      risks: [
+        { description: 'Payments vendor patch may slip past mid-sprint', risk: 'red', mitigation: 'Feature-flag fallback ready; daily vendor check-in' },
+        { description: 'QA capacity tight if regression scope grows', risk: 'amber', mitigation: 'Reserve 3-point headroom; pair Bob on test automation' }
+      ]
+    };
+
+    const RAG_LABEL = { red: 'RED', amber: 'AMBER', green: 'GREEN' };
+    const $ = (s, r = document) => r.querySelector(s);
+    function el(tag, attrs = {}, children = []) {
+      const n = document.createElement(tag);
+      Object.entries(attrs).forEach(([k, v]) => {
+        if (k === 'class') n.className = v;
+        else if (v != null) n.setAttribute(k, v);
+      });
+      (Array.isArray(children) ? children : [children]).forEach(c => {
+        if (c == null) return;
+        n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+      });
+      return n;
+    }
+    function ragBadge(risk) {
+      return el('span', { class: 'rag-badge rag-' + risk }, [
+        el('span', { class: 'rag-dot rag-' + risk, 'aria-hidden': 'true' }), RAG_LABEL[risk] || risk
+      ]);
+    }
+    function priorityTag(p) {
+      const cls = p === 'Critical' ? 'tag tag--critical' : p === 'High' ? 'tag tag--high' : 'tag';
+      return el('span', { class: cls }, p || '—');
+    }
+
+    /* ---- localStorage: persist the "group by assignee" toggle ---- */
+    const LS_KEY = 'dgh.sprint-planning.v1';
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(LS_KEY);
+        return raw ? { groupByAssignee: false, ...JSON.parse(raw) } : { groupByAssignee: false };
+      } catch (err) {
+        console.warn('Could not read saved toggle; using defaults.', err);
+        return { groupByAssignee: false };
+      }
+    }
+    function saveState(s) {
+      try { localStorage.setItem(LS_KEY, JSON.stringify(s)); }
+      catch (err) { console.error('Could not save toggle.', err); }
+    }
+    let state = loadState();
+
+    /* ---- Render per-member availability ---- */
+    function renderMembers() {
+      const body = $('#members-body');
+      body.textContent = '';
+      DEMO_MODEL.capacity.members.forEach(m => {
+        body.appendChild(el('tr', {}, [
+          el('td', {}, m.name),
+          el('td', {}, m.role || '—'),
+          el('td', {}, String(m.availablePoints))
+        ]));
+      });
+    }
+
+    /* ---- One candidate row (flat table) ---- */
+    function candidateRow(c) {
+      return el('tr', {}, [
+        el('td', { class: 'cell-key' }, c.key),
+        el('td', {}, c.summary),
+        el('td', {}, String(c.points)),
+        el('td', {}, priorityTag(c.priority)),
+        el('td', {}, c.suggestedAssignee || '—'),
+        el('td', {}, ragBadge(c.risk)),
+        el('td', { class: 'muted' }, (c.dependencies && c.dependencies.length) ? c.dependencies.join(', ') : '—')
+      ]);
+    }
+
+    function renderCandidatesFlat() {
+      const body = $('#candidates-body');
+      body.textContent = '';
+      DEMO_MODEL.candidates.forEach(c => body.appendChild(candidateRow(c)));
+    }
+
+    /* ---- Grouped view: candidates grouped by suggested assignee ---- */
+    function renderCandidatesGrouped() {
+      const root = $('#candidates-grouped');
+      root.textContent = '';
+      const groups = DEMO_MODEL.candidates.reduce((acc, c) => {
+        const k = c.suggestedAssignee || 'Unassigned';
+        return { ...acc, [k]: [...(acc[k] || []), c] };
+      }, {});
+      Object.keys(groups).sort().forEach(assignee => {
+        const pts = groups[assignee].reduce((sum, c) => sum + c.points, 0);
+        root.appendChild(el('div', { class: 'group-head' }, [
+          assignee,
+          el('span', { class: 'muted', style: 'font-weight:400;font-size:12px;' },
+            '(' + groups[assignee].length + ' items · ' + pts + ' pts)')
+        ]));
+        const wrap = el('div', { class: 'table-wrap' });
+        const table = el('table', { class: 'data-table' });
+        table.appendChild(el('thead', {}, el('tr', {}, [
+          el('th', { scope: 'col' }, 'Key'),
+          el('th', { scope: 'col' }, 'Summary'),
+          el('th', { scope: 'col' }, 'Points'),
+          el('th', { scope: 'col' }, 'Priority'),
+          el('th', { scope: 'col' }, 'Risk'),
+          el('th', { scope: 'col' }, 'Dependencies')
+        ])));
+        const tbody = el('tbody');
+        groups[assignee].forEach(c => {
+          tbody.appendChild(el('tr', {}, [
+            el('td', { class: 'cell-key' }, c.key),
+            el('td', {}, c.summary),
+            el('td', {}, String(c.points)),
+            el('td', {}, priorityTag(c.priority)),
+            el('td', {}, ragBadge(c.risk)),
+            el('td', { class: 'muted' }, (c.dependencies && c.dependencies.length) ? c.dependencies.join(', ') : '—')
+          ]));
+        });
+        table.appendChild(tbody);
+        wrap.appendChild(table);
+        root.appendChild(wrap);
+      });
+    }
+
+    /* ---- Toggle between flat and grouped views ---- */
+    function applyView() {
+      const grouped = state.groupByAssignee;
+      $('#candidates-flat').hidden = grouped;
+      $('#candidates-grouped').hidden = !grouped;
+    }
+
+    /* ---- Dependencies ---- */
+    function renderDeps() {
+      const root = $('#deps-root');
+      root.textContent = '';
+      if (!DEMO_MODEL.dependencies.length) {
+        root.appendChild(el('li', { class: 'muted' }, 'No dependencies recorded.'));
+        return;
+      }
+      DEMO_MODEL.dependencies.forEach(d => {
+        const body = el('div', { class: 'item-body' }, [
+          el('div', {}, [
+            el('span', { class: 'cell-key' }, d.from), ' → ', el('span', { class: 'cell-key' }, d.to), ' ', ragBadge(d.risk)
+          ]),
+          el('div', { class: 'item-meta' }, d.description || '—')
+        ]);
+        root.appendChild(el('li', {}, body));
+      });
+    }
+
+    /* ---- Risk analysis ---- */
+    function renderRisks() {
+      const root = $('#risks-root');
+      root.textContent = '';
+      if (!DEMO_MODEL.risks.length) {
+        root.appendChild(el('li', { class: 'muted' }, 'No risks recorded.'));
+        return;
+      }
+      DEMO_MODEL.risks.forEach(r => {
+        const body = el('div', { class: 'item-body' }, [
+          el('div', {}, [ ragBadge(r.risk), ' ', r.description ]),
+          el('div', { class: 'item-meta' }, 'Mitigation: ' + (r.mitigation || '—'))
+        ]);
+        root.appendChild(el('li', {}, body));
+      });
+    }
+
+    /* ---- Init ---- */
+    document.addEventListener('DOMContentLoaded', () => {
+      const toggle = $('#toggle-group');
+      toggle.checked = !!state.groupByAssignee;
+      toggle.addEventListener('change', () => {
+        state = { ...state, groupByAssignee: toggle.checked };
+        saveState(state);
+        applyView();
+      });
+
+      renderMembers();
+      renderCandidatesFlat();
+      renderCandidatesGrouped();
+      renderDeps();
+      renderRisks();
+      applyView();
+    });
+  </script>
+</body>
+</html>

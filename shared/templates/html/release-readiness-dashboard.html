@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Release Readiness &middot; ENTERPRISE_APP &middot; R2026.06</title>
+
+  <!--
+    Release Readiness Dashboard
+    ------------------------------------------------------------------
+    Renders the "release-readiness" intermediate JSON model.
+    Field names mirror shared/schemas/release-readiness.schema.json:
+      meta, release{name,targetDate,releaseManager,deploymentWindow},
+      decision{recommendation,rationale}, rag{overall,counts},
+      criteria[]{name,status,evidence,owner,requiredAction},
+      openRisks[]{key,summary,risk,owner,mitigation}
+
+    Self-contained: shared CSS via relative path, inline page JS.
+    Filter state persists via localStorage. Print-friendly.
+  -->
+  <link rel="stylesheet" href="../css/enterprise-dashboard.css" />
+</head>
+<body>
+  <!-- ===================== HEADER ===================== -->
+  <header class="app-header">
+    <div class="app-header__inner">
+      <div class="app-header__title-group">
+        <h1>Release Readiness</h1>
+        <p class="app-header__subtitle">Governance assessment &middot; R2026.06</p>
+      </div>
+      <ul class="meta-chips" aria-label="Context">
+        <li class="meta-chip"><strong>App:</strong>&nbsp;ENTERPRISE_APP</li>
+        <li class="meta-chip"><strong>Release:</strong>&nbsp;R2026.06</li>
+        <li class="meta-chip"><strong>Target:</strong>&nbsp;2026-06-15</li>
+        <li class="meta-chip"><strong>RM:</strong>&nbsp;Charlie</li>
+        <li class="meta-chip"><strong>Generated:</strong>&nbsp;2026-06-02 14:30</li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="app-main">
+
+    <!-- ===================== DECISION BANNER ===================== -->
+    <!-- recommendation: go | conditional-go | no-go -->
+    <div class="decision-banner rag-amber" role="status" aria-label="Release decision">
+      <span class="status-pill rag-amber">
+        <span class="rag-dot" aria-hidden="true"></span> CONDITIONAL GO
+      </span>
+      <div class="decision-banner__text">
+        <p><strong>Recommendation:</strong> Conditional go for R2026.06.</p>
+        <p class="muted">
+          Rationale: SIT is green and the rollback plan is approved, but UAT sign-off
+          is outstanding for the payments flow (APP-123) and the deployment window is
+          not yet confirmed. Proceed only once both AMBER criteria clear.
+        </p>
+      </div>
+    </div>
+
+    <!-- ===================== RAG SUMMARY ===================== -->
+    <section class="section" aria-labelledby="rag-h">
+      <div class="section__head">
+        <h2 id="rag-h">Overall status</h2>
+        <span class="status-pill rag-amber"><span class="rag-dot" aria-hidden="true"></span> AMBER</span>
+      </div>
+      <div class="grid grid--kpi">
+        <div class="kpi kpi--green">
+          <p class="kpi__label">Green criteria</p>
+          <p class="kpi__value">3</p>
+          <p class="kpi__sub">Met</p>
+        </div>
+        <div class="kpi kpi--amber">
+          <p class="kpi__label">Amber criteria</p>
+          <p class="kpi__value">2</p>
+          <p class="kpi__sub">Action required</p>
+        </div>
+        <div class="kpi kpi--red">
+          <p class="kpi__label">Red criteria</p>
+          <p class="kpi__value">0</p>
+          <p class="kpi__sub">Blocking</p>
+        </div>
+        <div class="kpi">
+          <p class="kpi__label">Open risks</p>
+          <p class="kpi__value">2</p>
+          <p class="kpi__sub">Tracked below</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== DEPLOYMENT WINDOW ===================== -->
+    <section class="section" aria-labelledby="dw-h">
+      <div class="section__head">
+        <h2 id="dw-h">Deployment window</h2>
+        <span class="rag-badge rag-amber"><span class="rag-dot rag-amber" aria-hidden="true"></span> Not confirmed</span>
+      </div>
+      <div class="grid grid--2">
+        <div class="kpi">
+          <p class="kpi__label">Proposed start</p>
+          <p class="kpi__value" style="font-size:18px;">2026-06-15 22:00 UTC</p>
+        </div>
+        <div class="kpi">
+          <p class="kpi__label">Proposed end</p>
+          <p class="kpi__value" style="font-size:18px;">2026-06-16 02:00 UTC</p>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:12px;">
+        Change Advisory Board approval pending. Owner: Charlie (Release Manager).
+      </p>
+    </section>
+
+    <!-- ===================== CRITERIA TABLE ===================== -->
+    <section class="section" aria-labelledby="crit-h">
+      <div class="section__head">
+        <h2 id="crit-h">Governance criteria</h2>
+      </div>
+
+      <!-- Filter bar: filter the criteria table by RAG status -->
+      <div class="filter-bar" role="group" aria-label="Filter criteria">
+        <div class="field">
+          <label for="f-status">Status</label>
+          <select id="f-status">
+            <option value="">All statuses</option>
+            <option value="red">Red</option>
+            <option value="amber">Amber</option>
+            <option value="green">Green</option>
+          </select>
+        </div>
+        <div class="btn-group" style="margin-left:auto;">
+          <button type="button" class="btn btn--secondary" id="btn-reset">Reset filter</button>
+          <button type="button" class="btn btn--primary no-print" onclick="window.print()">Print / PDF</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Criterion</th>
+              <th scope="col">Status</th>
+              <th scope="col">Evidence</th>
+              <th scope="col">Owner</th>
+              <th scope="col">Required action</th>
+            </tr>
+          </thead>
+          <tbody id="criteria-body"><!-- rendered by JS --></tbody>
+        </table>
+      </div>
+      <p class="muted" id="crit-count" aria-live="polite" style="margin-top:8px;"></p>
+    </section>
+
+    <!-- ===================== OPEN RISKS ===================== -->
+    <section class="section" aria-labelledby="risks-h">
+      <h2 id="risks-h">Open risks</h2>
+      <ul class="item-list" id="risks-root"><!-- rendered by JS --></ul>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    Delivery Governance Harness &middot; release-readiness Skill &middot; ENTERPRISE_APP &middot; demo data only.
+  </footer>
+
+  <!-- ===================== PAGE SCRIPT (inline, vanilla JS) ===================== -->
+  <script>
+    'use strict';
+
+    /* ---- DEMO MODEL (matches release-readiness.schema.json) ---- */
+    const DEMO_MODEL = {
+      meta: { skill: 'release-readiness', generatedAt: '2026-06-02T14:30:00Z', application: 'ENTERPRISE_APP', sources: ['jira', 'confluence', 'bitbucket'] },
+      release: {
+        name: 'R2026.06', targetDate: '2026-06-15', releaseManager: 'Charlie',
+        deploymentWindow: { confirmed: false, start: '2026-06-15T22:00:00Z', end: '2026-06-16T02:00:00Z' }
+      },
+      decision: { recommendation: 'conditional-go', rationale: 'SIT green and rollback approved; UAT sign-off and deployment window outstanding.' },
+      rag: { overall: 'amber', counts: { red: 0, amber: 2, green: 3 } },
+      criteria: [
+        { name: 'Scope complete', status: 'green', evidence: 'Jira filter "R2026.06 scope" — 18/18 done', owner: 'Alice', requiredAction: '—' },
+        { name: 'SIT passed', status: 'green', evidence: 'Confluence: SIT cycle 3 report', owner: 'Bob', requiredAction: '—' },
+        { name: 'UAT signed off', status: 'amber', evidence: 'Confluence: UAT log — payments pending', owner: 'Alice', requiredAction: 'Obtain UAT sign-off for APP-123 payments flow' },
+        { name: 'Rollback plan', status: 'green', evidence: 'Confluence: Rollback runbook v4 (approved)', owner: 'Charlie', requiredAction: '—' },
+        { name: 'Deployment window confirmed', status: 'amber', evidence: 'CAB ticket CHG-2207 awaiting approval', owner: 'Charlie', requiredAction: 'Confirm CAB approval for 2026-06-15 window' }
+      ],
+      openRisks: [
+        { key: 'APP-123', summary: 'Payment gateway timeout on retry', risk: 'red', owner: 'Alice', mitigation: 'Vendor patch in test; feature flag fallback ready' },
+        { key: 'APP-456', summary: 'Cart totals rounding mismatch', risk: 'amber', owner: 'Bob', mitigation: 'Fix merged; awaiting regression pass' }
+      ]
+    };
+
+    const RAG_LABEL = { red: 'RED', amber: 'AMBER', green: 'GREEN' };
+    const $ = (s, r = document) => r.querySelector(s);
+    function el(tag, attrs = {}, children = []) {
+      const n = document.createElement(tag);
+      Object.entries(attrs).forEach(([k, v]) => {
+        if (k === 'class') n.className = v;
+        else if (k === 'html') n.innerHTML = v;
+        else if (v != null) n.setAttribute(k, v);
+      });
+      (Array.isArray(children) ? children : [children]).forEach(c => {
+        if (c == null) return;
+        n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+      });
+      return n;
+    }
+    function ragBadge(status) {
+      return el('span', { class: 'rag-badge rag-' + status }, [
+        el('span', { class: 'rag-dot rag-' + status, 'aria-hidden': 'true' }), RAG_LABEL[status] || status
+      ]);
+    }
+
+    /* ---- localStorage: persist only the filter state ---- */
+    const LS_KEY = 'dgh.release-readiness.v1';
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(LS_KEY);
+        return raw ? { status: '', ...JSON.parse(raw) } : { status: '' };
+      } catch (err) {
+        console.warn('Could not read saved filter; using defaults.', err);
+        return { status: '' };
+      }
+    }
+    function saveState(s) {
+      try { localStorage.setItem(LS_KEY, JSON.stringify(s)); }
+      catch (err) { console.error('Could not save filter.', err); }
+    }
+    let state = loadState();
+
+    /* ---- Render criteria table (honoring the status filter) ---- */
+    function renderCriteria() {
+      const body = $('#criteria-body');
+      body.textContent = '';
+      const rows = DEMO_MODEL.criteria.filter(c => !state.status || c.status === state.status);
+      $('#crit-count').textContent = rows.length + ' of ' + DEMO_MODEL.criteria.length + ' criteria shown';
+
+      if (rows.length === 0) {
+        body.appendChild(el('tr', {}, el('td', { colspan: '5', class: 'muted' }, 'No criteria match the filter.')));
+        return;
+      }
+      rows.forEach(c => {
+        body.appendChild(el('tr', {}, [
+          el('td', {}, c.name),
+          el('td', {}, ragBadge(c.status)),
+          el('td', {}, c.evidence),
+          el('td', {}, c.owner || '—'),
+          el('td', {}, c.requiredAction || '—')
+        ]));
+      });
+    }
+
+    /* ---- Render open risks ---- */
+    function renderRisks() {
+      const root = $('#risks-root');
+      root.textContent = '';
+      if (DEMO_MODEL.openRisks.length === 0) {
+        root.appendChild(el('li', { class: 'muted' }, 'No open risks.'));
+        return;
+      }
+      DEMO_MODEL.openRisks.forEach(r => {
+        const body = el('div', { class: 'item-body' }, [
+          el('div', {}, [ el('span', { class: 'cell-key' }, r.key), ' — ', r.summary, ' ', ragBadge(r.risk) ]),
+          el('div', { class: 'item-meta' }, 'Owner: ' + (r.owner || '—') + ' · Mitigation: ' + (r.mitigation || '—'))
+        ]);
+        root.appendChild(el('li', {}, body));
+      });
+    }
+
+    /* ---- Wire up + init ---- */
+    document.addEventListener('DOMContentLoaded', () => {
+      const fs = $('#f-status');
+      fs.value = state.status || '';
+      fs.addEventListener('change', () => {
+        state = { ...state, status: fs.value };
+        saveState(state);
+        renderCriteria();
+      });
+      $('#btn-reset').addEventListener('click', () => {
+        state = { status: '' };
+        saveState(state);
+        fs.value = '';
+        renderCriteria();
+      });
+      renderCriteria();
+      renderRisks();
+    });
+  </script>
+</body>
+</html>

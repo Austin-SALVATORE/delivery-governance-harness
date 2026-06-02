@@ -1,0 +1,121 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://delivery-governance-harness/schemas/release-note-generator.schema.json",
+  "title": "Release Note Generator Intermediate Model",
+  "description": "Validated intermediate JSON produced by the release-note-generator Skill before rendering the Confluence-ready release note and the Outlook announcement email.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["meta", "release", "rag", "overview", "newFeatures", "bugFixes", "technicalChanges", "knownIssues", "deploymentNotes", "rollbackNotes", "openRisks"],
+  "definitions": {
+    "releaseItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "summary"],
+      "properties": {
+        "key": { "type": "string", "examples": ["APP-123", "APP-456", "APP-789", "APP-1011"] },
+        "summary": { "type": "string" },
+        "issueType": { "type": "string", "examples": ["New Feature", "Story", "Bug", "Technical", "Task"] },
+        "status": { "type": "string", "examples": ["Done", "In Review", "Deferred"] },
+        "assignee": { "type": "string", "examples": ["Alice", "Bob", "Charlie"] },
+        "prMerged": { "type": "boolean" }
+      }
+    },
+    "notes": {
+      "oneOf": [
+        { "type": "string" },
+        { "type": "array", "items": { "type": "string" } }
+      ]
+    }
+  },
+  "properties": {
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["skill", "generatedAt", "application"],
+      "properties": {
+        "skill": { "const": "release-note-generator" },
+        "generatedAt": { "type": "string", "format": "date-time" },
+        "application": { "type": "string", "examples": ["ENTERPRISE_APP"] },
+        "sources": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["jira", "confluence", "bitbucket"] }
+        }
+      }
+    },
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "examples": ["R2026.06"] },
+        "targetDate": { "type": "string", "format": "date" },
+        "releaseManager": { "type": "string", "examples": ["Charlie"] },
+        "sprint": { "type": "string", "examples": ["Sprint 42"] },
+        "deploymentWindow": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "confirmed": { "type": "boolean" },
+            "start": { "type": "string", "format": "date-time" },
+            "end": { "type": "string", "format": "date-time" }
+          }
+        }
+      }
+    },
+    "rag": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["overall", "counts"],
+      "properties": {
+        "overall": { "type": "string", "enum": ["red", "amber", "green"] },
+        "counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["red", "amber", "green"],
+          "properties": {
+            "red": { "type": "integer", "minimum": 0 },
+            "amber": { "type": "integer", "minimum": 0 },
+            "green": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "overview": { "type": "string", "description": "1-2 sentence narrative roll-up of what shipped plus RAG counts." },
+    "newFeatures": { "type": "array", "items": { "$ref": "#/definitions/releaseItem" } },
+    "bugFixes": { "type": "array", "items": { "$ref": "#/definitions/releaseItem" } },
+    "technicalChanges": { "type": "array", "items": { "$ref": "#/definitions/releaseItem" } },
+    "knownIssues": { "type": "array", "items": { "$ref": "#/definitions/releaseItem" } },
+    "deploymentNotes": { "$ref": "#/definitions/notes" },
+    "rollbackNotes": { "$ref": "#/definitions/notes" },
+    "openRisks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["key", "summary", "risk"],
+        "properties": {
+          "key": { "type": "string", "examples": ["APP-1011"] },
+          "summary": { "type": "string" },
+          "risk": { "type": "string", "enum": ["red", "amber", "green"] },
+          "owner": { "type": "string", "examples": ["Charlie"] },
+          "requiredAction": { "type": "string" }
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "meta": { "skill": "release-note-generator", "generatedAt": "2026-06-17T09:00:00Z", "application": "ENTERPRISE_APP", "sources": ["jira", "bitbucket", "confluence"] },
+      "release": { "name": "R2026.06", "targetDate": "2026-06-18", "releaseManager": "Charlie", "sprint": "Sprint 42" },
+      "rag": { "overall": "amber", "counts": { "red": 0, "amber": 1, "green": 3 } },
+      "overview": "R2026.06 ships one new feature, one bug fix, and one technical change; APP-1011 is deferred.",
+      "newFeatures": [{ "key": "APP-123", "summary": "Saved-search shortcuts", "issueType": "New Feature", "assignee": "Alice", "prMerged": true }],
+      "bugFixes": [{ "key": "APP-456", "summary": "Payment retry double-charge fixed", "issueType": "Bug", "assignee": "Bob", "prMerged": true }],
+      "technicalChanges": [{ "key": "APP-789", "summary": "Incremental search indexing", "issueType": "Technical", "assignee": "Bob", "prMerged": true }],
+      "knownIssues": [{ "key": "APP-1011", "summary": "Rollback automation not rehearsed", "issueType": "Task", "status": "In Review", "assignee": "Charlie" }],
+      "deploymentNotes": "Blue/green cutover during 2026-06-18 22:00-23:30 UTC window.",
+      "rollbackNotes": "Manual blue/green revert; owner Charlie; < 10 minutes.",
+      "openRisks": [{ "key": "APP-1011", "summary": "Rollback automation not rehearsed", "risk": "amber", "owner": "Charlie", "requiredAction": "Assign owner and confirm ETA; rehearse in R2026.07." }]
+    }
+  ]
+}

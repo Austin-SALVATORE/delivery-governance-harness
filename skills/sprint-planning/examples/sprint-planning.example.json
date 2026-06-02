@@ -1,0 +1,92 @@
+{
+  "meta": {
+    "skill": "sprint-planning",
+    "generatedAt": "2026-05-22T10:00:00Z",
+    "application": "ENTERPRISE_APP",
+    "sources": ["jira", "confluence"]
+  },
+  "sprint": {
+    "name": "Sprint 42",
+    "startDate": "2026-05-25",
+    "endDate": "2026-06-05",
+    "goal": "Stabilize checkout and harden the payment gateway ahead of R2026.06."
+  },
+  "capacity": {
+    "totalPoints": 15,
+    "committedPoints": 15,
+    "members": [
+      { "name": "Alice", "role": "Developer", "availablePoints": 8 },
+      { "name": "Bob", "role": "QA", "availablePoints": 5 },
+      { "name": "Charlie", "role": "Release Manager", "availablePoints": 2 }
+    ]
+  },
+  "candidates": [
+    {
+      "key": "APP-456",
+      "summary": "Payment gateway hardening",
+      "points": 3,
+      "priority": "Critical",
+      "suggestedAssignee": "Alice",
+      "risk": "amber",
+      "dependencies": []
+    },
+    {
+      "key": "APP-123",
+      "summary": "Checkout service payment retry logic",
+      "points": 5,
+      "priority": "High",
+      "suggestedAssignee": "Alice",
+      "risk": "red",
+      "dependencies": ["APP-456"]
+    },
+    {
+      "key": "APP-789",
+      "summary": "Notification template localization",
+      "points": 5,
+      "priority": "Medium",
+      "suggestedAssignee": "Bob",
+      "risk": "amber",
+      "dependencies": ["APP-1011"]
+    },
+    {
+      "key": "APP-1011",
+      "summary": "Audit log export endpoint",
+      "points": 2,
+      "priority": "Low",
+      "suggestedAssignee": "Charlie",
+      "risk": "green",
+      "dependencies": []
+    }
+  ],
+  "dependencies": [
+    {
+      "from": "APP-123",
+      "to": "APP-456",
+      "description": "Retry logic cannot be verified until the gateway hardening (APP-456) lands; APP-456 is not yet Done.",
+      "risk": "red"
+    },
+    {
+      "from": "APP-789",
+      "to": "APP-1011",
+      "description": "Localization templates consume the audit log export shape (APP-1011); APP-1011 is in progress.",
+      "risk": "amber"
+    }
+  ],
+  "risks": [
+    {
+      "description": "Sprint is fully committed at 15/15 points with no buffer; any spillover from APP-456 hardening puts the dependent APP-123 at risk.",
+      "risk": "amber",
+      "mitigation": "Hold a mid-sprint checkpoint on 2026-05-29; descope APP-789 first if APP-456 slips."
+    },
+    {
+      "description": "APP-123 depends on the unresolved critical item APP-456 within the same sprint.",
+      "risk": "red",
+      "mitigation": "Sequence APP-456 first; do not start APP-123 retry verification until APP-456 is merged and SIT-passed."
+    },
+    {
+      "description": "Alice is assigned 8 points across two interdependent items (APP-456, APP-123), creating a single-owner bottleneck.",
+      "risk": "amber",
+      "mitigation": "Pair Bob on APP-123 verification so progress is not blocked on Alice alone."
+    }
+  ]
+}

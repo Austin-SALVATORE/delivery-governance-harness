@@ -1,0 +1,74 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://delivery-governance-harness/schemas/content-freeze.schema.json",
+  "title": "Content Freeze Intermediate Model",
+  "description": "Validated intermediate JSON produced by the content-freeze Skill before rendering the freeze table, dashboard, and email.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["meta", "release", "freezeDate", "rag", "rows"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["skill", "generatedAt", "application"],
+      "properties": {
+        "skill": { "const": "content-freeze" },
+        "generatedAt": { "type": "string", "format": "date-time" },
+        "application": { "type": "string", "examples": ["ENTERPRISE_APP"] },
+        "sources": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["jira", "confluence", "bitbucket"] }
+        }
+      }
+    },
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "examples": ["R2026.06"] },
+        "targetDate": { "type": "string", "format": "date" }
+      }
+    },
+    "freezeDate": { "type": "string", "format": "date" },
+    "rag": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["overall", "counts"],
+      "properties": {
+        "overall": { "type": "string", "enum": ["red", "amber", "green"] },
+        "counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["red", "amber", "green"],
+          "properties": {
+            "red": { "type": "integer", "minimum": 0 },
+            "amber": { "type": "integer", "minimum": 0 },
+            "green": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "rows": {
+      "type": "array",
+      "description": "One row per ticket in the freeze table. Columns match the freeze table spec.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["key", "summary", "status", "risk", "requiredAction"],
+        "properties": {
+          "key": { "type": "string", "examples": ["APP-123"] },
+          "summary": { "type": "string" },
+          "assignee": { "type": "string", "examples": ["Alice", "Bob", "Charlie"] },
+          "status": { "type": "string", "examples": ["In Progress", "In Review", "Done", "Blocked"] },
+          "priority": { "type": "string", "enum": ["Low", "Medium", "High", "Critical"] },
+          "prStatus": { "type": "string", "enum": ["None", "Open", "In Review", "Merged"] },
+          "testStatus": { "type": "string", "enum": ["Not Started", "In Progress", "Passed", "Failed"] },
+          "signOffStatus": { "type": "string", "enum": ["Pending", "Approved", "Rejected"] },
+          "risk": { "type": "string", "enum": ["red", "amber", "green"] },
+          "requiredAction": { "type": "string" }
+        }
+      }
+    }
+  }
+}

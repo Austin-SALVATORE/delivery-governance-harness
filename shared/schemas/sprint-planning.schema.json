@@ -1,0 +1,107 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://delivery-governance-harness/schemas/sprint-planning.schema.json",
+  "title": "Sprint Planning Intermediate Model",
+  "description": "Validated intermediate JSON produced by the sprint-planning Skill before rendering the planning dashboard and optional summary.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["meta", "sprint", "capacity", "candidates"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["skill", "generatedAt", "application"],
+      "properties": {
+        "skill": { "const": "sprint-planning" },
+        "generatedAt": { "type": "string", "format": "date-time" },
+        "application": { "type": "string", "examples": ["ENTERPRISE_APP"] },
+        "sources": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["jira", "confluence", "bitbucket"] }
+        }
+      }
+    },
+    "sprint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "startDate", "endDate"],
+      "properties": {
+        "name": { "type": "string", "examples": ["Sprint 42"] },
+        "startDate": { "type": "string", "format": "date" },
+        "endDate": { "type": "string", "format": "date" },
+        "goal": { "type": "string" }
+      }
+    },
+    "capacity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["totalPoints", "members"],
+      "properties": {
+        "totalPoints": { "type": "number", "minimum": 0 },
+        "committedPoints": { "type": "number", "minimum": 0 },
+        "members": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "availablePoints"],
+            "properties": {
+              "name": { "type": "string", "examples": ["Alice", "Bob", "Charlie"] },
+              "role": { "type": "string", "examples": ["Developer", "QA", "Release Manager"] },
+              "availablePoints": { "type": "number", "minimum": 0 }
+            }
+          }
+        }
+      }
+    },
+    "candidates": {
+      "type": "array",
+      "description": "Candidate scope items proposed for the sprint.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["key", "summary", "points", "risk"],
+        "properties": {
+          "key": { "type": "string", "examples": ["APP-789"] },
+          "summary": { "type": "string" },
+          "points": { "type": "number", "minimum": 0 },
+          "priority": { "type": "string", "enum": ["Low", "Medium", "High", "Critical"] },
+          "suggestedAssignee": { "type": "string", "examples": ["Alice", "Bob", "Charlie"] },
+          "risk": { "type": "string", "enum": ["red", "amber", "green"] },
+          "dependencies": {
+            "type": "array",
+            "items": { "type": "string", "examples": ["APP-123"] }
+          }
+        }
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "description": "Cross-item or external dependencies relevant to planning.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["from", "to", "risk"],
+        "properties": {
+          "from": { "type": "string", "examples": ["APP-789"] },
+          "to": { "type": "string", "examples": ["APP-123"] },
+          "description": { "type": "string" },
+          "risk": { "type": "string", "enum": ["red", "amber", "green"] }
+        }
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["description", "risk"],
+        "properties": {
+          "description": { "type": "string" },
+          "risk": { "type": "string", "enum": ["red", "amber", "green"] },
+          "mitigation": { "type": "string" }
+        }
+      }
+    }
+  }
+}
